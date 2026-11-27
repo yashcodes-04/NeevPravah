@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeevPravah — Institutional Financial Trust &amp; Credit Infrastructure</title>
+
+  <!-- Google Fonts: Inter, Manrope & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bankNavy: {
+              DEFAULT: '#0B192B',
+              deep: '#10243A',
+              card: '#10243A',
+              secondary: '#173B57',
+              footer: '#0B192B',
+            },
+            bankSlate: '#F5F7FA',
+            bankBorder: '#E3E9EF',
+            bankText: {
+              primary: '#172B3D',
+              secondary: '#64748B',
+            },
+            bankBlue: {
+              DEFAULT: '#10243A',
+              hover: '#173B57',
+              soft: '#EEF3F8',
+              text: '#10243A',
+            },
+            bankEmerald: {
+              DEFAULT: '#087F68',
+              bright: '#087F68',
+              soft: '#E8F5F0',
+            },
+            bankAmber: {
+              DEFAULT: '#B45309',
+              soft: '#FFFBEB',
+            },
+            bankRed: {
+              DEFAULT: '#B91C1C',
+              soft: '#FEF2F2',
+            },
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Manrope"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          boxShadow: {
+            bankCard: '0 1px 2px rgba(11, 25, 43, 0.04), 0 6px 16px -6px rgba(11, 25, 43, 0.06)',
+            bankElevated: '0 12px 32px -8px rgba(11, 25, 43, 0.16), 0 2px 8px -2px rgba(11, 25, 43, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =================================================================== */
+    /* NEEVPRAVAH INSTITUTIONAL DESIGN TOKENS                              */
+    /* =================================================================== */
+    :root {
+      --np-navy-deep: #0B192B;
+      --np-navy-primary: #10243A;
+      --np-navy-secondary: #173B57;
+      --np-emerald: #087F68;
+      --np-emerald-light: #E8F5F0;
+      --np-bg: #F5F7FA;
+      --np-white: #FFFFFF;
+      --np-text-primary: #172B3D;
+      --np-text-secondary: #64748B;
+      --np-border: #E3E9EF;
+
+      --np-shadow-sm: 0 1px 2px rgba(11, 25, 43, 0.04);
+      --np-shadow-card: 0 1px 2px rgba(11, 25, 43, 0.04), 0 6px 18px -6px rgba(11, 25, 43, 0.06);
+      --np-shadow-hover: 0 6px 20px -6px rgba(11, 25, 43, 0.10), 0 2px 6px -2px rgba(11, 25, 43, 0.04);
+      --np-shadow-pass: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 48px -16px rgba(11, 25, 43, 0.42), 0 8px 18px -8px rgba(11, 25, 43, 0.24);
+
+      --np-radius-sm: 0.375rem;
+      --np-radius-md: 0.5rem;
+      --np-radius-lg: 0.75rem;
+      --np-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      line-height: 1.55;
+      background-color: var(--np-white);
+      color: var(--np-text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "cv05" 1;
+    }
+
+    .hero-headline {
+      font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--np-navy-deep);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    /* Subtle Stripe/Linear-grade architectural hero backdrop */
+    .hero-surface {
+      position: relative;
+      background:
+        radial-gradient(900px 420px at 82% 8%, rgba(23, 59, 87, 0.055), transparent 65%),
+        radial-gradient(640px 360px at 14% 18%, rgba(8, 127, 104, 0.035), transparent 60%),
+        var(--np-white);
+    }
+
+    .hero-lattice {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(16, 36, 58, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 36, 58, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 62% 35%, #000 25%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 35%, #000 25%, transparent 82%);
+    }
+
+    /* Institutional card surface & hairline depth */
+    .bank-card {
+      background-color: var(--np-white);
+      border: 1px solid var(--np-border);
+      box-shadow: var(--np-shadow-card);
+      transition: border-color 0.22s var(--np-ease), box-shadow 0.22s var(--np-ease), transform 0.22s var(--np-ease);
+    }
+
+    .bank-card-hover:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--np-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Signature NeevPravah Trust Pass Card */
+    .trust-card-surface {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(480px 260px at 96% 0%, rgba(8, 127, 104, 0.16), transparent 60%),
+        radial-gradient(420px 240px at 0% 100%, rgba(23, 59, 87, 0.45), transparent 65%),
+        linear-gradient(155deg, #173B57 0%, #10243A 48%, #0B192B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--np-shadow-pass);
+    }
+
+    .trust-card-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .trust-card-ledger-tile {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: background-color 0.2s var(--np-ease), border-color 0.2s var(--np-ease);
+    }
+
+    .trust-card-ledger-tile:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Button micro-interactions */
+    .np-btn-primary {
+      background-color: var(--np-navy-primary);
+      color: var(--np-white);
+      border: 1px solid var(--np-navy-deep);
+      box-shadow: 0 1px 2px rgba(11, 25, 43, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background-color 0.18s var(--np-ease), transform 0.18s var(--np-ease), box-shadow 0.18s var(--np-ease);
+    }
+
+    .np-btn-primary:hover {
+      background-color: var(--np-navy-secondary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -2px rgba(11, 25, 43, 0.2);
+    }
+
+    .np-btn-secondary {
+      background-color: var(--np-white);
+      color: var(--np-navy-primary);
+      border: 1px solid var(--np-border);
+      box-shadow: var(--np-shadow-sm);
+      transition: background-color 0.18s var(--np-ease), border-color 0.18s var(--np-ease), transform 0.18s var(--np-ease);
+    }
+
+    .np-btn-secondary:hover {
+      background-color: var(--np-bg);
+      border-color: #CBD5E1;
+      transform: translateY(-1px);
+    }
+
+    /* Accessible institutional focus ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--np-navy-secondary);
+      outline-offset: 2px;
+    }
+
+    /* Clean institutional range slider */
+    input[type="range"].np-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--np-border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].np-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--np-navy-primary);
+      border: 2.5px solid var(--np-white);
+      box-shadow: 0 1px 4px rgba(11, 25, 43, 0.32);
+      cursor: pointer;
+      transition: background-color 0.15s var(--np-ease), transform 0.15s var(--np-ease);
+    }
+
+    input[type="range"].np-slider::-webkit-slider-thumb:hover {
+      background: var(--np-emerald);
+      transform: scale(1.08);
+    }
+
+    input[type="range"].np-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--np-navy-primary);
+      border: 2.5px solid var(--np-white);
+      box-shadow: 0 1px 4px rgba(11, 25, 43, 0.32);
+      cursor: pointer;
+    }
+
+    .gauge-arc {
+      transition: stroke-dashoffset 0.6s var(--np-ease), stroke 0.25s ease;
+    }
+
+    .view-panel {
+      animation: subtleFade 0.26s var(--np-ease);
+    }
+
+    .dropdown-reveal {
+      animation: dropdownIn 0.18s var(--np-ease);
+      transform-origin: top right;
+    }
+
+    .modal-panel-enter {
+      animation: modalIn 0.22s var(--np-ease);
+    }
+
+    @keyframes subtleFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes dropdownIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .bank-card-hover:hover,
+      .np-btn-primary:hover,
+      .np-btn-secondary:hover {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-bankNavy-deep selection:bg-bankBlue selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TIER 1: TOP INSTITUTIONAL UTILITY BAR (32px, #0B192C)                 -->
+  <!-- ===================================================================== -->
+  <div class="bg-bankNavy text-slate-300 border-b border-white/10 text-[11px] font-medium">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
+      <!-- Left Segment Links -->
+      <div class="flex items-center gap-3 sm:gap-4 overflow-x-auto whitespace-nowrap">
+        <button onclick="selectTopSegment('salaried')" class="hover:text-white transition-colors">Personal</button>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <button onclick="selectTopSegment('student')" class="hover:text-white transition-colors">Students &amp; Minors</button>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <button onclick="selectTopSegment('msme')" class="hover:text-white transition-colors">MSME &amp; Business</button>
+        <span class="text-slate-600 hidden sm:inline" aria-hidden="true">|</span>
+        <button onclick="switchView('console')" class="hidden sm:inline hover:text-white transition-colors">Partner Banks</button>
+      </div>
+
+      <!-- Right Utility Links -->
+      <div class="flex items-center gap-3 sm:gap-4 whitespace-nowrap shrink-0">
+        <button onclick="openInfoModal('branch')" class="hidden md:inline hover:text-white transition-colors">Branch Locator</button>
+        <span class="text-slate-600 hidden md:inline" aria-hidden="true">|</span>
+        <span class="hidden sm:inline font-mono text-slate-200 tabular-nums">1800-120-4890 (Toll-Free)</span>
+        <span class="text-slate-600 hidden sm:inline" aria-hidden="true">|</span>
+        <button onclick="openInfoModal('grievance')" class="hover:text-white transition-colors">Grievance Redressal</button>
+        <span class="text-slate-600" aria-hidden="true">|</span>
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="font-semibold text-white hover:text-slate-200 transition-colors">
+          EN / हिन्दी
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 2: MAIN NAVIGATION BAR (68px, #FFFFFF, 1px solid #DCE3EC)        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-bankBorder shadow-[0_1px_2px_rgba(10,37,64,0.03)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-[68px] flex items-center justify-between gap-4">
+
+        <!-- Left: Institutional Shield Logo + Wordmark -->
+        <button onclick="switchView('overview')" class="flex items-center gap-3 text-left focus:outline-none group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-bankNavy flex items-center justify-center border border-bankNavy-deep shadow-xs">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 6v6c0 5.1 3.4 9.7 8 10.9 4.6-1.2 8-5.8 8-10.9V6l-8-4z" />
+              <path d="M9 12.5l2 2 4-4.5" stroke="#159B70" stroke-width="2.2" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-[15px] font-bold tracking-[-0.01em] text-bankNavy leading-none">NEEVPRAVAH</div>
+            <div class="text-[10px] font-semibold uppercase tracking-[0.13em] text-slate-500 mt-1">Financial Trust Infrastructure</div>
+          </div>
+        </button>
+
+        <!-- Center: Unnumbered Clean Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button id="nav-overview" onclick="switchView('overview')" class="px-3.5 py-2 rounded-md text-sm font-semibold transition-colors">Overview</button>
+          <button id="nav-pass" onclick="switchView('pass')" class="px-3.5 py-2 rounded-md text-sm font-semibold transition-colors">Trust Pass</button>
+          <button id="nav-affordability" onclick="switchView('affordability')" class="px-3.5 py-2 rounded-md text-sm font-semibold transition-colors">Loan &amp; Affordability</button>
+          <button id="nav-documents" onclick="switchView('documents')" class="px-3.5 py-2 rounded-md text-sm font-semibold transition-colors">Documents</button>
+          <button id="nav-console" onclick="switchView('console')" class="px-3.5 py-2 rounded-md text-sm font-semibold transition-colors">Lender Console</button>
+        </nav>
+
+        <!-- Right: Authoritative Deep Navy Login Dropdown -->
+        <div class="relative flex items-center gap-2 shrink-0">
+          <div class="relative" id="login-dropdown-wrapper">
+            <button id="login-dropdown-btn" onclick="toggleLoginDropdown()" aria-expanded="false" aria-haspopup="true"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-bankNavy hover:bg-bankNavy-deep text-white text-sm font-semibold transition-colors border border-bankNavy shadow-xs">
+              <span>Login</span>
+              <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="login-dropdown-menu" class="hidden dropdown-reveal absolute right-0 mt-2 w-72 rounded-lg bg-white border border-bankBorder shadow-bankElevated py-1.5 z-50">
+              <div class="px-3.5 py-2 border-b border-bankBorder">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Select Portal</p>
+              </div>
+              <button onclick="switchView('pass'); toggleLoginDropdown(false);" class="w-full px-3.5 py-2.5 text-left hover:bg-bankSlate transition-colors flex items-start gap-3">
+                <span class="w-7 h-7 rounded bg-bankBlue-soft text-bankBlue flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </span>
+                <span>
+                  <span class="block text-xs font-bold text-bankNavy">Borrower Trust Pass &amp; Dashboard</span>
+                  <span class="block text-[11px] text-slate-500 mt-0.5">View 8-factor score, cashflow &amp; QR</span>
+                </span>
+              </button>
+              <button onclick="switchView('console'); toggleLoginDropdown(false);" class="w-full px-3.5 py-2.5 text-left hover:bg-bankSlate transition-colors flex items-start gap-3 border-t border-bankBorder/60">
+                <span class="w-7 h-7 rounded bg-bankSlate text-bankNavy flex items-center justify-center shrink-0 mt-0.5 border border-bankBorder">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </span>
+                <span>
+                  <span class="block text-xs font-bold text-bankNavy">Bank Officer / Underwriter Console</span>
+                  <span class="block text-[11px] text-slate-500 mt-0.5">B2B dossier audit &amp; sanction portal</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Horizontal Navigation Strip -->
+      <div class="lg:hidden pb-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-bankBorder pt-2">
+        <button id="mob-overview" onclick="switchView('overview')" class="px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors">Overview</button>
+        <button id="mob-pass" onclick="switchView('pass')" class="px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors">Trust Pass</button>
+        <button id="mob-affordability" onclick="switchView('affordability')" class="px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors">Loan &amp; Affordability</button>
+        <button id="mob-documents" onclick="switchView('documents')" class="px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors">Documents</button>
+        <button id="mob-console" onclick="switchView('console')" class="px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors">Lender Console</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DISMISSIBLE SECURITY ADVISORY TICKER (#EFF6FF / #1E3A8A)              -->
+  <!-- ===================================================================== -->
+  <div id="security-advisory-bar" class="bg-bankBlue-soft border-b border-blue-200/80 text-bankBlue-text">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <svg class="w-4 h-4 text-bankBlue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <p class="truncate sm:whitespace-normal">
+          <strong class="font-semibold">Security Advisory:</strong> NeevPravah never asks for your UPI PIN, OTP, or netbanking password. Verify all branch requests via official NP-ID.
+        </p>
+      </div>
+      <button onclick="document.getElementById('security-advisory-bar').classList.add('hidden')"
+              class="p-1 rounded hover:bg-blue-100 text-bankBlue-text shrink-0 transition-colors" aria-label="Dismiss security advisory">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION VIEWS                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: OVERVIEW (Hero, Trust Card, Infra Strip, Sim, Tier Table)   -->
+    <!-- =================================================================== -->
+    <section id="view-overview" class="view-panel">
+
+      <!-- HERO SECTION (Architectural Depth + Restrained Radial Lighting) -->
+      <div class="hero-surface border-b border-bankBorder overflow-hidden">
+        <div class="hero-lattice" aria-hidden="true"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Institutional Eyebrow -->
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-bankBorder bg-white/90 shadow-[0_1px_2px_rgba(11,25,43,0.04)] text-[11px] font-semibold tracking-[0.02em] text-bankNavy">
+                <span class="w-2 h-2 rounded-full bg-bankEmerald"></span>
+                <span>RBI Account Aggregator Ready &middot; CKYC &amp; DigiLocker Native</span>
+              </div>
+
+              <!-- Single-Tone Authoritative Deep Navy Headline -->
+              <h1 class="hero-headline text-3xl sm:text-[2.85rem] lg:text-[3.15rem] font-bold leading-[1.09]">
+                Your financial story is bigger than your credit score.
+              </h1>
+
+              <!-- Formal Banking Subheadline -->
+              <p class="text-[15px] sm:text-[17px] text-bankText-secondary max-w-2xl leading-[1.68] font-normal">
+                Access collateral-free credit evaluation built on verified cashflow, savings discipline, and Account Aggregator telemetry. Standardized for partner bank underwriting across student, salaried, and MSME profiles.
+              </p>
+
+              <!-- Segmented Persona Switcher -->
+              <div class="pt-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.09em] text-bankText-secondary mb-2.5">Borrower Segment Profile</p>
+                <div class="inline-flex flex-wrap sm:flex-nowrap p-1 rounded-lg bg-bankSlate border border-bankBorder gap-1 w-full sm:w-auto shadow-[inset_0_1px_2px_rgba(11,25,43,0.04)]">
+                  <button id="hero-persona-student" onclick="setPersona('student')" class="flex-1 sm:flex-none px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all">
+                    Student / Minor
+                  </button>
+                  <button id="hero-persona-salaried" onclick="setPersona('salaried')" class="flex-1 sm:flex-none px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all">
+                    Salaried
+                  </button>
+                  <button id="hero-persona-msme" onclick="setPersona('msme')" class="flex-1 sm:flex-none px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all">
+                    MSME / Business
+                  </button>
+                </div>
+              </div>
+
+              <!-- Primary & Secondary Institutional CTAs -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#simulator-section" class="np-btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm">
+                  <span>Check Financial Trust Profile</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </a>
+                <button onclick="switchView('console')" class="np-btn-secondary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm">
+                  <span>Bank Officer Console</span>
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Matte Deep Navy Institutional Trust Card -->
+            <div class="lg:col-span-5">
+              <div class="trust-card-surface rounded-xl text-white p-6 sm:p-7">
+                <!-- Card Header -->
+                <div class="relative flex items-start justify-between gap-4 pb-4 border-b border-white/12">
+                  <div>
+                    <p class="text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-slate-300">NEEVPRAVAH TRUST PASS</p>
+                    <h2 id="hero-card-profile" class="font-display text-[17px] font-bold text-white mt-1 tracking-[-0.01em]">Student / Thin-File Profile</h2>
+                    <p id="hero-card-sub" class="text-xs font-mono text-slate-300/85 mt-0.5 tabular-nums">REF: NP-2026-88412</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-bankEmerald/30 border border-emerald-400/35 text-emerald-200 text-[10px] font-mono font-semibold tracking-wider whitespace-nowrap">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    TIER 1 VERIFIED
+                  </span>
+                </div>
+
+                <!-- Score & Indicative Eligibility -->
+                <div class="relative py-5 flex items-center justify-between gap-4 border-b border-white/12">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.12em] text-slate-300/80 font-semibold">Composite Trust Score</p>
+                    <div class="flex items-baseline gap-1.5 mt-1.5">
+                      <span id="hero-card-score" class="text-4xl sm:text-[2.85rem] font-bold font-mono tabular-nums text-white tracking-tight leading-none">9.7</span>
+                      <span class="text-base font-mono text-slate-400 tabular-nums">/ 10</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[10px] uppercase tracking-[0.12em] text-slate-300/80 font-semibold">Indicative Eligibility</p>
+                    <p id="hero-card-range" class="text-sm sm:text-base font-mono font-bold text-emerald-300 tabular-nums mt-1.5">&#8377;2,000 &ndash; &#8377;25,000</p>
+                    <p class="text-[11px] text-slate-300/80 mt-0.5">Collateral Required: Nil</p>
+                  </div>
+                </div>
+
+                <!-- 2x2 Verification Ledger -->
+                <div class="relative pt-4">
+                  <p class="text-[10px] font-mono uppercase tracking-[0.14em] text-slate-300/80 mb-2.5">2&times;2 Verification Ledger</p>
+                  <div id="hero-card-ledger" class="grid grid-cols-2 gap-2.5">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="relative mt-5 pt-3.5 border-t border-white/12 flex items-center justify-between text-[11px] font-mono text-slate-300/80">
+                  <span>AA &amp; CKYC ATTESTED</span>
+                  <button onclick="switchView('pass')" class="text-white hover:text-emerald-200 transition-colors font-sans font-semibold inline-flex items-center gap-1">Open Full Dossier &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Mandatory 11px Disclaimer -->
+              <p class="text-[11px] text-bankText-secondary leading-snug mt-3 px-1">
+                *Illustrative assessment only. Final loan sanctioning is subject to partner bank underwriting, CKYC verification, and guardian consent where applicable.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- REGULATED INFRASTRUCTURE STRIP (Monochrome Grayscale) -->
+      <div class="bg-bankSlate border-b border-bankBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 text-center mb-4">
+            Built on India's Regulated Financial Infrastructure
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <!-- Badge 1 -->
+            <div class="flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-md bg-white border border-bankBorder text-slate-600 grayscale">
+              <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span class="text-xs font-bold tracking-tight">Sahamati / AA</span>
+            </div>
+            <!-- Badge 2 -->
+            <div class="flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-md bg-white border border-bankBorder text-slate-600 grayscale">
+              <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span class="text-xs font-bold tracking-tight">DigiLocker</span>
+            </div>
+            <!-- Badge 3 -->
+            <div class="flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-md bg-white border border-bankBorder text-slate-600 grayscale">
+              <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0"/></svg>
+              <span class="text-xs font-bold tracking-tight">CKYC Registry</span>
+            </div>
+            <!-- Badge 4 -->
+            <div class="flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-md bg-white border border-bankBorder text-slate-600 grayscale">
+              <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+              <span class="text-xs font-bold tracking-tight">NPCI / UPI</span>
+            </div>
+            <!-- Badge 5 -->
+            <div class="col-span-2 sm:col-span-1 flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-md bg-white border border-bankBorder text-slate-600 grayscale">
+              <svg class="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span class="text-xs font-bold tracking-tight">ISO 27001</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TRUST SCORE & REPAYMENT SIMULATOR -->
+      <div id="simulator-section" class="bg-white border-b border-bankBorder py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-bankBlue">Underwriting Assessment Engine</span>
+              <h2 class="font-display text-2xl sm:text-[1.875rem] font-bold text-bankNavy mt-1.5 tracking-[-0.02em]">Trust Score &amp; Cashflow Discipline Simulator</h2>
+              <p class="text-[15px] text-slate-600 mt-2 max-w-2xl leading-relaxed">
+                Evaluate how verified monthly inflows, controlled expenditure, and statutory proofs translate into an institutional Trust Score without physical collateral.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-bankSlate border border-bankBorder text-xs font-semibold text-bankNavy self-start md:self-auto">
+              <span class="text-slate-500">Active Segment:</span>
+              <span id="sim-mode-badge" class="font-mono text-bankBlue">Student / Minor</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Controls (7 cols) -->
+            <div class="lg:col-span-7 rounded-lg bank-card p-6 sm:p-8 space-y-6">
+              <!-- Slider 1: Loan Amount -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="slider-loan" class="text-sm font-semibold text-bankNavy">Requested Facility Amount</label>
+                  <span id="val-loan" class="font-mono text-sm font-bold text-bankBlue tabular-nums bg-bankBlue-soft px-2.5 py-0.5 rounded border border-blue-200">&#8377;2,000</span>
+                </div>
+                <input id="slider-loan" type="range" class="np-slider" min="500" max="25000" step="500" value="2000" oninput="handleSliderChange()" />
+                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5 tabular-nums">
+                  <span id="min-loan-lbl">&#8377;500</span>
+                  <span id="max-loan-lbl">&#8377;25,000</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Monthly Inflow -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label id="lbl-inflow" for="slider-inflow" class="text-sm font-semibold text-bankNavy">Monthly Allowance / Verified Inflow</label>
+                  <span id="val-inflow" class="font-mono text-sm font-bold text-bankNavy tabular-nums bg-bankSlate px-2.5 py-0.5 rounded border border-bankBorder">&#8377;1,000</span>
+                </div>
+                <input id="slider-inflow" type="range" class="np-slider" min="500" max="10000" step="100" value="1000" oninput="handleSliderChange()" />
+                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5 tabular-nums">
+                  <span id="min-inflow-lbl">&#8377;500</span>
+                  <span id="max-inflow-lbl">&#8377;10,000</span>
+                </div>
+              </div>
+
+              <!-- Slider 3: Monthly Spend -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="slider-spend" class="text-sm font-semibold text-bankNavy">Monthly Verified Expenditure</label>
+                  <span id="val-spend" class="font-mono text-sm font-bold text-slate-700 tabular-nums bg-bankSlate px-2.5 py-0.5 rounded border border-bankBorder">&#8377;500</span>
+                </div>
+                <input id="slider-spend" type="range" class="np-slider" min="0" max="1000" step="50" value="500" oninput="handleSliderChange()" />
+                <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5 tabular-nums">
+                  <span>&#8377;0</span>
+                  <span id="max-spend-lbl">&#8377;1,000 (100% of Inflow)</span>
+                </div>
+              </div>
+
+              <!-- Trust Boosters -->
+              <div class="pt-5 border-t border-bankBorder">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-bold text-bankNavy">Attested Verification Signals</h3>
+                  <span class="text-xs text-slate-500">Toggle proofs to simulate score impact</span>
+                </div>
+                <div id="sim-boosters-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Telemetry Output (5 cols) -->
+            <div class="lg:col-span-5 rounded-lg bg-bankSlate border border-bankBorder p-6 space-y-5">
+              <!-- Semicircular SVG Gauge -->
+              <div class="bg-white rounded-md border border-bankBorder p-5 text-center">
+                <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500">Calculated Trust Score</p>
+                <div class="relative mx-auto w-56 h-32 mt-2 flex items-end justify-center">
+                  <svg class="w-56 h-32 overflow-visible" viewBox="0 0 220 120">
+                    <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#DCE3EC" stroke-width="14" stroke-linecap="round" />
+                    <path id="sim-gauge-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#0F766E" stroke-width="14" stroke-linecap="round"
+                          stroke-dasharray="282.74" stroke-dashoffset="8.48" class="gauge-arc" />
+                  </svg>
+                  <div class="absolute bottom-1 inset-x-0 flex flex-col items-center">
+                    <div class="flex items-baseline gap-1">
+                      <span id="sim-score-value" class="text-4xl font-bold font-mono tabular-nums text-bankNavy">9.7</span>
+                      <span class="text-sm font-mono text-slate-500 tabular-nums">/ 10</span>
+                    </div>
+                    <span id="sim-tier-pill" class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold bg-bankEmerald-soft text-bankEmerald border border-emerald-200">
+                      Tier 1 &middot; Standard Green Channel
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cashflow Math Readout -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white rounded-md border border-bankBorder p-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Monthly Net Surplus</p>
+                  <p id="sim-surplus-val" class="text-xl font-bold font-mono tabular-nums text-bankEmerald mt-1">&#8377;500<span class="text-xs font-normal text-slate-500">/mo</span></p>
+                  <p id="sim-surplus-pct" class="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">50% savings rate</p>
+                </div>
+                <div class="bg-white rounded-md border border-bankBorder p-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Repayment Horizon</p>
+                  <p id="sim-months-val" class="text-xl font-bold font-mono tabular-nums text-bankNavy mt-1">4 Months</p>
+                  <p id="sim-emi-val" class="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">@ &#8377;500/mo</p>
+                </div>
+              </div>
+
+              <!-- Repayment Pills -->
+              <div class="bg-white rounded-md border border-bankBorder p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-bold text-bankNavy">Indicative Repayment Schedule</span>
+                  <span id="sim-schedule-tag" class="text-[11px] font-mono text-bankEmerald font-semibold">Within Guardrail</span>
+                </div>
+                <div id="sim-timeline-pills" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Actions -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button onclick="generateTrustPass()" class="np-btn-primary py-3 px-4 rounded-lg font-semibold text-xs sm:text-sm">
+                  Open Trust Pass
+                </button>
+                <button onclick="switchView('affordability')" class="np-btn-secondary py-3 px-4 rounded-lg font-semibold text-xs sm:text-sm">
+                  Affordability Planner
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDICATIVE PARAMETERS & TRANSPARENCY TABLE -->
+      <div class="bg-bankSlate py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-6">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-bankBlue">Product &amp; Underwriting Matrix</span>
+            <h2 class="font-display text-2xl sm:text-[1.75rem] font-bold text-bankNavy mt-1.5 tracking-[-0.02em]">Indicative Parameters &amp; Transparency Schedule</h2>
+            <p class="text-[15px] text-slate-600 mt-1.5 leading-relaxed">Standardized collateral-free assessment benchmarks shared across participating banks and NBFC partners.</p>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg bank-card">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="bg-bankNavy text-white text-[11px] font-semibold uppercase tracking-wider">
+                  <th class="py-3.5 px-4">Borrower Segment</th>
+                  <th class="py-3.5 px-4">Primary Verification Signal</th>
+                  <th class="py-3.5 px-4">Collateral Required</th>
+                  <th class="py-3.5 px-4">Typical Tenure</th>
+                  <th class="py-3.5 px-4">Guardian / Co-Applicant Rule</th>
+                  <th class="py-3.5 px-4">Turnaround Time</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-bankBorder text-xs sm:text-sm text-slate-700 tabular-nums">
+                <tr class="hover:bg-bankSlate/60 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-bankNavy">Student / Minor</td>
+                  <td class="py-3.5 px-4">CKYC, Allowance Surplus, Linked FD Buffer</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-bankEmerald-soft text-bankEmerald font-mono text-xs font-semibold">Nil</span></td>
+                  <td class="py-3.5 px-4 font-mono">3 &ndash; 12 Months</td>
+                  <td class="py-3.5 px-4">Mandatory if age &lt; 18 (Parent Income + Consent)</td>
+                  <td class="py-3.5 px-4 font-mono text-bankEmerald font-semibold">&lt; 15 Minutes</td>
+                </tr>
+                <tr class="hover:bg-bankSlate/60 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-bankNavy">Freelancer / Gig</td>
+                  <td class="py-3.5 px-4">AA Bank Credits, UPI Inflow Consistency, ITR</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-bankEmerald-soft text-bankEmerald font-mono text-xs font-semibold">Nil</span></td>
+                  <td class="py-3.5 px-4 font-mono">6 &ndash; 24 Months</td>
+                  <td class="py-3.5 px-4">Not required above Trust Score 7.5</td>
+                  <td class="py-3.5 px-4 font-mono text-bankEmerald font-semibold">&lt; 30 Minutes</td>
+                </tr>
+                <tr class="hover:bg-bankSlate/60 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-bankNavy">Salaried Individual</td>
+                  <td class="py-3.5 px-4">Verified Salary Account (AA), EPFO UAN, CKYC</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-bankEmerald-soft text-bankEmerald font-mono text-xs font-semibold">Nil</span></td>
+                  <td class="py-3.5 px-4 font-mono">6 &ndash; 36 Months</td>
+                  <td class="py-3.5 px-4">Optional co-applicant for higher ticket limits</td>
+                  <td class="py-3.5 px-4 font-mono text-bankEmerald font-semibold">Instant &ndash; 2 Hrs</td>
+                </tr>
+                <tr class="hover:bg-bankSlate/60 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-bankNavy">MSME / Proprietor</td>
+                  <td class="py-3.5 px-4">GSTN 12-Mo Returns, Current A/C Telemetry, ITR-3</td>
+                  <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-bankEmerald-soft text-bankEmerald font-mono text-xs font-semibold">Nil</span></td>
+                  <td class="py-3.5 px-4 font-mono">12 &ndash; 36 Months</td>
+                  <td class="py-3.5 px-4">Proprietor / Director CKYC attestation</td>
+                  <td class="py-3.5 px-4 font-mono text-bankBlue font-semibold">Same Business Day</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: BORROWER DASHBOARD & TRUST PASS (8-Factor + Telemetry)      -->
+    <!-- =================================================================== -->
+    <section id="view-pass" class="view-panel hidden bg-bankSlate min-h-[calc(100vh-6rem)] py-8 lg:py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+        <!-- Header Context Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.09em] text-bankBlue">Borrower Dossier</span>
+              <span class="text-slate-400">&middot;</span>
+              <span id="pass-persona-label" class="font-semibold text-slate-600">Student / Minor Profile</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-[1.75rem] font-bold text-bankNavy mt-1 tracking-[-0.02em]">Borrower Dashboard &amp; Digital Trust Pass</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="switchView('overview')" class="px-3.5 py-2 rounded-md bg-white border border-bankBorder hover:bg-slate-50 text-xs font-semibold text-bankNavy transition-colors">
+              &larr; Adjust Simulator
+            </button>
+            <button onclick="openInBankConsole()" class="px-4 py-2 rounded-md bg-bankBlue hover:bg-bankBlue-hover text-white text-xs font-semibold transition-colors">
+              Verify in Lender Console &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- DIGITAL TRUST PASS CARD (Matte Deep Navy) -->
+        <div class="trust-card-surface rounded-xl text-white p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded bg-bankEmerald/25 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold tabular-nums">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span id="live-ist-clock">VERIFIED LIVE &middot; 11:36:00 IST</span>
+                </span>
+                <button onclick="copyRefId()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-mono transition-colors tabular-nums" title="Copy NP-ID">
+                  <span id="pass-ref-id-btn">ID: NP-2026-88412</span>
+                  <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+
+              <div>
+                <h2 id="pass-applicant-name" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Aarav Sharma</h2>
+                <p class="text-sm text-slate-300 mt-1 tabular-nums">
+                  Requested Facility: <span id="pass-loan-amt" class="font-mono font-bold text-white">&#8377;2,000</span>
+                  <span class="mx-2 text-slate-500">|</span>
+                  Suggested Tenure: <span id="pass-tenure-lbl" class="font-mono font-bold text-emerald-300">4 Months</span>
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="pass-tier-badge" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-bankEmerald text-white text-xs font-bold tracking-wide">
+                  TIER 1: GREEN CHANNEL READY
+                </span>
+                <button onclick="toggleQrModal(true)" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-bankNavy hover:bg-slate-100 text-xs font-bold transition-colors">
+                  <svg class="w-4 h-4 text-bankBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                  Show Officer QR
+                </button>
+              </div>
+
+              <p class="text-[11px] font-mono text-slate-400">
+                SESSION INTEGRITY: Live IST timestamp &amp; SHA-256 dossier digest prevent static screenshot tampering at branch counters.
+              </p>
+            </div>
+
+            <!-- Semicircular Gauge -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center lg:border-l lg:border-white/10 lg:pl-8">
+              <div class="relative w-56 h-32 flex items-end justify-center">
+                <svg class="w-56 h-32 overflow-visible" viewBox="0 0 220 120">
+                  <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="15" stroke-linecap="round" />
+                  <path id="pass-gauge-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#159B70" stroke-width="15" stroke-linecap="round"
+                        stroke-dasharray="282.74" stroke-dashoffset="8.48" class="gauge-arc" />
+                </svg>
+                <div class="absolute bottom-0 inset-x-0 flex flex-col items-center">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Trust Score</span>
+                  <div class="flex items-baseline gap-1">
+                    <span id="pass-score-val" class="text-5xl font-bold font-mono tabular-nums text-white">9.7</span>
+                    <span class="text-base font-mono text-slate-400 tabular-nums">/ 10</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center gap-4 text-xs font-mono text-slate-300 tabular-nums">
+                <span>CIBIL Required: <strong class="text-emerald-300">No</strong></span>
+                <span class="text-slate-600">&middot;</span>
+                <span>Collateral: <strong class="text-emerald-300">Nil</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 CASHFLOW TELEMETRY CARDS -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Account Aggregator Cashflow Telemetry (6-Month Window)</h3>
+            <span class="text-[11px] font-mono text-slate-500">Source: FIP / AA Consent Active</span>
+          </div>
+          <div id="pass-telemetry-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- 6-MONTH INFLOW / OUTFLOW BAR CHART + BOOSTERS SIDEBAR -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 rounded-lg bank-card p-6 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-bankNavy">6-Month Verified Inflow vs. Outflow Telemetry</h3>
+                <p class="text-xs text-slate-500">Monthly bank credits, verified spends, and retained surplus buffer</p>
+              </div>
+              <div class="flex items-center gap-4 text-[11px] font-medium text-slate-600">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-bankNavy inline-block"></span> Inflow</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span> Outflow</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-bankEmerald-bright inline-block"></span> Net Surplus</span>
+              </div>
+            </div>
+
+            <!-- 6-Month Bar Chart Container -->
+            <div id="pass-barchart" class="grid grid-cols-6 gap-2 sm:gap-4 items-end h-48 pt-4 pb-2 border-b border-bankBorder">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Stacked Current-Month Capacity Bar -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold tabular-nums">
+                <span class="text-bankNavy">Current Monthly Inflow: <span id="pass-inflow-txt" class="font-mono">&#8377;1,000</span></span>
+                <span id="pass-surplus-ratio-txt" class="font-mono text-bankEmerald">50% Net Savings Surplus</span>
+              </div>
+              <div class="w-full h-8 rounded bg-slate-100 overflow-hidden flex border border-bankBorder">
+                <div id="pass-bar-spend" style="width: 50%" class="bg-slate-600 text-white text-[11px] font-mono font-semibold flex items-center justify-center transition-all duration-300 truncate px-2">
+                  Spend &#8377;500
+                </div>
+                <div id="pass-bar-surplus" style="width: 50%" class="bg-bankEmerald text-white text-[11px] font-mono font-semibold flex items-center justify-center transition-all duration-300 truncate px-2">
+                  Surplus &#8377;500
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Interactive Score Boosters -->
+          <div class="lg:col-span-4 rounded-lg bank-card p-6 space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-bankNavy">Attested Score Contributors</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Toggle verification signals to update dossier score</p>
+            </div>
+            <div id="pass-boosters-list" class="space-y-2.5"></div>
+            <div class="pt-3 border-t border-bankBorder text-xs text-slate-600 bg-bankSlate rounded p-3 border border-bankBorder">
+              <p class="font-bold text-bankNavy mb-1">Branch Counter Protocol</p>
+              <p>Present the live QR or reference ID <span class="font-mono font-semibold text-bankNavy">NP-2026-88412</span> to the branch underwriter for instant registry verification.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8-FACTOR EXPLAINABLE BREAKDOWN -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-bankNavy">8-Factor Explainable Underwriting Breakdown</h3>
+              <p class="text-xs text-slate-500">Transparent dimension-level scoring audited against Account Aggregator and statutory registries</p>
+            </div>
+            <span class="text-xs font-mono font-semibold text-slate-600">Total Weight: 100%</span>
+          </div>
+          <div id="pass-8factors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: SMART LOAN & GUARDIAN-SUPPORTED AFFORDABILITY CALCULATOR    -->
+    <!-- =================================================================== -->
+    <section id="view-affordability" class="view-panel hidden bg-bankSlate min-h-[calc(100vh-6rem)] py-8 lg:py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.09em] text-bankBlue">Responsible Lending &amp; Guardrails</span>
+            <h1 class="font-display text-2xl sm:text-[1.75rem] font-bold text-bankNavy mt-1 tracking-[-0.02em]">Smart Loan &amp; Guardian-Supported Affordability Calculator</h1>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="switchView('pass')" class="px-3.5 py-2 rounded-md bg-white border border-bankBorder hover:bg-slate-50 text-xs font-semibold text-bankNavy">
+              View Trust Pass
+            </button>
+            <button onclick="switchView('documents')" class="px-4 py-2 rounded-md bg-bankBlue hover:bg-bankBlue-hover text-white text-xs font-semibold">
+              Check Required Documents &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Minor (<18) Parent/Guardian-Supported Compliance Mode Banner -->
+        <div class="rounded-lg bank-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-md bg-bankBlue-soft text-bankBlue flex items-center justify-center shrink-0 border border-blue-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-sm font-bold text-bankNavy">Minor (&lt;18) Parent / Guardian-Supported Compliance Mode</h2>
+                <span id="minor-mode-status-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-bankEmerald-soft text-bankEmerald border border-emerald-200">ACTIVE</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">
+                Enforces Indian Contract Act &amp; RBI minor-credit guardrails: caps facility exposure at &#8377;25,000, mandates guardian e-KYC &amp; income certificate, and routes disbursement through a guardian-consented account.
+              </p>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer shrink-0 bg-bankSlate px-3.5 py-2 rounded-md border border-bankBorder">
+            <input id="toggle-minor-mode" type="checkbox" checked onchange="toggleMinorMode()" class="w-4 h-4 rounded text-bankBlue focus:ring-bankBlue border-slate-300 cursor-pointer" />
+            <span class="text-xs font-bold text-bankNavy whitespace-nowrap">Enable Minor Compliance</span>
+          </label>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Controls (6 cols) -->
+          <div class="lg:col-span-6 rounded-lg bank-card p-6 space-y-6">
+            <h3 class="text-base font-bold text-bankNavy border-b border-bankBorder pb-3">Facility &amp; Cashflow Parameters</h3>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="aff-loan" class="text-sm font-semibold text-bankNavy">Facility Principal</label>
+                <span id="aff-loan-val" class="font-mono text-sm font-bold text-bankBlue tabular-nums">&#8377;2,000</span>
+              </div>
+              <input id="aff-loan" type="range" class="np-slider" min="500" max="25000" step="500" value="2000" oninput="handleAffordabilityChange()" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1 tabular-nums">
+                <span id="aff-loan-min">&#8377;500</span>
+                <span id="aff-loan-max">&#8377;25,000</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="aff-inflow" class="text-sm font-semibold text-bankNavy">Monthly Inflow / Allowance</label>
+                <span id="aff-inflow-val" class="font-mono text-sm font-bold text-bankNavy tabular-nums">&#8377;1,000</span>
+              </div>
+              <input id="aff-inflow" type="range" class="np-slider" min="500" max="10000" step="100" value="1000" oninput="handleAffordabilityChange()" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="aff-spend" class="text-sm font-semibold text-bankNavy">Monthly Essential Spend</label>
+                <span id="aff-spend-val" class="font-mono text-sm font-bold text-slate-700 tabular-nums">&#8377;500</span>
+              </div>
+              <input id="aff-spend" type="range" class="np-slider" min="0" max="1000" step="50" value="500" oninput="handleAffordabilityChange()" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="aff-tenure" class="text-sm font-semibold text-bankNavy">Target Repayment Tenure</label>
+                <span id="aff-tenure-val" class="font-mono text-sm font-bold text-bankNavy tabular-nums">4 Months</span>
+              </div>
+              <input id="aff-tenure" type="range" class="np-slider" min="1" max="24" step="1" value="4" oninput="handleAffordabilityChange()" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1 tabular-nums">
+                <span>1 Month</span>
+                <span id="aff-tenure-max-lbl">12 Months (Minor Cap)</span>
+              </div>
+            </div>
+
+            <!-- Guardian Compliance Checklist (Visible when minor mode enabled) -->
+            <div id="minor-compliance-box" class="rounded-md bg-bankSlate border border-bankBorder p-4 space-y-2.5">
+              <p class="text-xs font-bold text-bankNavy uppercase tracking-wider">Guardian-Supported Compliance Controls</p>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-bankEmerald"></span> Co-Obligor Parent/Guardian CKYC &amp; PAN Attested</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-bankEmerald"></span> Facility Cap Enforced at &#8377;25,000 / Max 12 Months</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-bankEmerald"></span> 0% Prepayment Penalty &amp; Educational Purpose Tag</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Guardrails & Schedule (6 cols) -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Over-Leverage Guardrail Card -->
+            <div id="aff-guardrail-box" class="rounded-lg border p-5 bg-bankEmerald-soft border-emerald-200">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-bankEmerald" id="aff-guardrail-kicker">OVER-LEVERAGE GUARDRAIL: PASSED</p>
+                  <h3 id="aff-guardrail-title" class="text-base font-bold text-bankNavy mt-0.5">Sustainable Repayment Buffer</h3>
+                  <p id="aff-guardrail-desc" class="text-xs text-slate-700 mt-1 tabular-nums">
+                    Monthly installment of &#8377;500 fits comfortably within your &#8377;500/mo verified surplus.
+                  </p>
+                </div>
+                <span id="aff-foir-pill" class="px-2.5 py-1 rounded bg-white border border-emerald-200 font-mono text-xs font-bold text-bankEmerald tabular-nums whitespace-nowrap">
+                  EMI / Surplus: 100%
+                </span>
+              </div>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-lg bg-white border border-bankBorder p-4">
+                <p class="text-[11px] font-semibold text-slate-500">Monthly Installment</p>
+                <p id="aff-emi-metric" class="text-lg sm:text-xl font-bold font-mono text-bankNavy tabular-nums mt-1">&#8377;500</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">0% promo / edu slab</p>
+              </div>
+              <div class="rounded-lg bg-white border border-bankBorder p-4">
+                <p class="text-[11px] font-semibold text-slate-500">Monthly Surplus</p>
+                <p id="aff-surplus-metric" class="text-lg sm:text-xl font-bold font-mono text-bankEmerald tabular-nums mt-1">&#8377;500</p>
+                <p id="aff-savings-rate" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">50% retention</p>
+              </div>
+              <div class="rounded-lg bg-white border border-bankBorder p-4">
+                <p class="text-[11px] font-semibold text-slate-500">Safe Tenure</p>
+                <p id="aff-safe-tenure" class="text-lg sm:text-xl font-bold font-mono text-bankNavy tabular-nums mt-1">4 Mos</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Zero-stress pace</p>
+              </div>
+            </div>
+
+            <!-- Amortization Schedule Table -->
+            <div class="rounded-lg bank-card overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-bankBorder bg-bankSlate flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-bankNavy">Installment Schedule Preview</h3>
+                <span id="aff-schedule-count" class="text-xs font-mono text-slate-600 tabular-nums">4 Installments</span>
+              </div>
+              <div class="max-h-72 overflow-y-auto">
+                <table class="w-full text-left border-collapse text-xs tabular-nums">
+                  <thead class="bg-white border-b border-bankBorder text-[11px] text-slate-500 uppercase sticky top-0">
+                    <tr>
+                      <th class="py-2.5 px-4">Period</th>
+                      <th class="py-2.5 px-4">Installment</th>
+                      <th class="py-2.5 px-4">Remaining Balance</th>
+                      <th class="py-2.5 px-4">Coverage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="aff-schedule-tbody" class="divide-y divide-bankBorder"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: DOCUMENT VERIFICATION CENTRE                                -->
+    <!-- =================================================================== -->
+    <section id="view-documents" class="view-panel hidden bg-bankSlate min-h-[calc(100vh-6rem)] py-8 lg:py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.09em] text-bankBlue">Statutory &amp; Registry Attestation</span>
+            <h1 class="font-display text-2xl sm:text-[1.75rem] font-bold text-bankNavy mt-1 tracking-[-0.02em]">Document Verification Centre</h1>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">Clear separation between automated AI document parsing and authoritative institutional registry verification.</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="inline-flex p-1 rounded-md bg-white border border-bankBorder gap-1 self-start">
+            <button onclick="setDocFilter('all')" id="doc-filter-all" class="px-3 py-1.5 rounded text-xs font-semibold transition-colors">All (6)</button>
+            <button onclick="setDocFilter('Verified')" id="doc-filter-Verified" class="px-3 py-1.5 rounded text-xs font-semibold transition-colors">Verified</button>
+            <button onclick="setDocFilter('Pending')" id="doc-filter-Pending" class="px-3 py-1.5 rounded text-xs font-semibold transition-colors">Pending</button>
+            <button onclick="setDocFilter('Needs Attention')" id="doc-filter-Needs Attention" class="px-3 py-1.5 rounded text-xs font-semibold transition-colors">Needs Attention</button>
+          </div>
+        </div>
+
+        <!-- Legend Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-lg bg-white border border-bankBorder p-4 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded bg-bankBlue-soft text-bankBlue font-mono text-[10px] font-bold uppercase shrink-0 mt-0.5">Layer 1</span>
+            <div>
+              <p class="text-xs font-bold text-bankNavy">AI-Extracted Data (OCR / Document Parser)</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Structured fields parsed from applicant-uploaded PDFs or XML payloads with confidence scores. Never treated as final proof alone.</p>
+            </div>
+          </div>
+          <div class="rounded-lg bg-white border border-bankBorder p-4 flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded bg-bankEmerald-soft text-bankEmerald font-mono text-[10px] font-bold uppercase shrink-0 mt-0.5">Layer 2</span>
+            <div>
+              <p class="text-xs font-bold text-bankNavy">Institutional Verification Status (Source Registry)</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Cryptographic cross-check directly against DigiLocker, CKYC, Sahamati AA, GSTN, or issuing Bank Core APIs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split View: Document Table (7 cols) + AI vs Registry Inspector (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 rounded-lg bank-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-bankBorder bg-bankNavy text-white flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider">Dossier Document Ledger</span>
+              <span class="text-[11px] font-mono text-slate-300">Click row to inspect AI vs Registry parity</span>
+            </div>
+            <div id="documents-list" class="divide-y divide-bankBorder">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-lg bank-card p-6 space-y-5" id="document-inspector">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: B2B BANK OFFICER & UNDERWRITER CONSOLE                      -->
+    <!-- =================================================================== -->
+    <section id="view-console" class="view-panel hidden bg-bankSlate min-h-[calc(100vh-6rem)] py-8 lg:py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+        <!-- Institutional B2B Header -->
+        <div class="rounded-lg bg-bankNavy text-white p-6 sm:p-7 border border-bankNavy-deep shadow-bankCard">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-bankBlue text-white text-[10px] font-mono font-bold uppercase tracking-wider">Partner Underwriter Portal</span>
+                <span class="text-xs font-mono text-slate-300">NODE: IN-BKC-0412 &middot; OFFICER EMP-44821</span>
+              </div>
+              <h1 class="font-display text-xl sm:text-[1.6rem] font-bold mt-2 tracking-[-0.02em]">Bank Officer Verification &amp; Forensic Console</h1>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Inspect queued Trust Passes, simulate circular-transaction &amp; tamper forensics, and record final credit sanction.</p>
+            </div>
+
+            <!-- Lookup Search -->
+            <div class="w-full lg:w-auto lg:min-w-[400px] space-y-2">
+              <div class="flex gap-2">
+                <input id="console-search-input" type="text" value="NP-2026-88412"
+                       class="flex-1 px-3.5 py-2 rounded-md bg-bankNavy-footer border border-slate-600 text-white font-mono text-xs sm:text-sm placeholder-slate-400 focus:outline-none focus:border-bankBlue"
+                       placeholder="Enter NP-ID (e.g. NP-2026-88412)" />
+                <button onclick="lookupApplicant()" class="px-4 py-2 rounded-md bg-bankBlue hover:bg-bankBlue-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                  Fetch Dossier
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-300">
+                <span class="text-slate-400">Queue Quick-Select:</span>
+                <button onclick="selectConsoleApplicant('NP-2026-88412')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/10">NP-2026-88412</button>
+                <button onclick="selectConsoleApplicant('NP-2026-51904')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/10">NP-2026-51904</button>
+                <button onclick="selectConsoleApplicant('NP-2026-64310')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/10">NP-2026-64310</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sanction Confirmation Banner -->
+        <div id="console-approval-banner" class="hidden rounded-lg bg-bankEmerald-soft border border-bankEmerald p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-md bg-bankEmerald text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-bankNavy">Credit Facility Approved &amp; Logged</h3>
+                <p id="approval-details-text" class="text-xs sm:text-sm text-slate-700 mt-0.5 tabular-nums"></p>
+              </div>
+            </div>
+            <button onclick="resetConsoleApproval()" class="px-3.5 py-2 rounded-md bg-white border border-bankEmerald text-bankEmerald text-xs font-semibold hover:bg-emerald-50 self-start sm:self-center">
+              Clear &amp; Review Next
+            </button>
+          </div>
+        </div>
+
+        <!-- Applicant Queue Strip -->
+        <div class="rounded-lg bank-card overflow-hidden">
+          <div class="px-5 py-3 border-b border-bankBorder bg-bankSlate flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-bankNavy">Active Underwriting Queue</h2>
+            <span class="text-[11px] font-mono text-slate-500">3 Applications Pending Officer Action</span>
+          </div>
+          <div id="console-queue-grid" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-bankBorder">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- 3-COLUMN UNDERWRITING WORKSPACE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Column 1 (4 cols): Applicant Telemetry & Fraud / Circular-Transaction Detection Simulator -->
+          <div class="lg:col-span-4 space-y-5">
+            <!-- Applicant Summary -->
+            <div class="rounded-lg bank-card p-5 space-y-4">
+              <div class="flex items-start justify-between gap-2 pb-3 border-b border-bankBorder">
+                <div>
+                  <p class="text-[11px] font-mono text-slate-500" id="con-id-sub">NP-2026-88412</p>
+                  <h3 id="con-name" class="text-lg font-bold text-bankNavy">Aarav Sharma</h3>
+                  <p id="con-persona" class="text-xs text-slate-600">Student / Minor</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] font-semibold uppercase text-slate-400">Trust Score</p>
+                  <p class="text-2xl font-bold font-mono text-bankEmerald tabular-nums"><span id="con-score">9.7</span><span class="text-xs text-slate-400 font-normal">/10</span></p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs tabular-nums">
+                <div class="bg-bankSlate p-3 rounded border border-bankBorder">
+                  <p class="text-[10px] uppercase text-slate-500 font-semibold">Requested Facility</p>
+                  <p id="con-loan" class="font-mono font-bold text-bankNavy text-sm mt-0.5">&#8377;2,000</p>
+                </div>
+                <div class="bg-bankSlate p-3 rounded border border-bankBorder">
+                  <p class="text-[10px] uppercase text-slate-500 font-semibold">Repayment Plan</p>
+                  <p id="con-repay" class="font-mono font-bold text-bankNavy text-sm mt-0.5">4 mos @ &#8377;500</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1">
+                <span class="text-slate-500 font-medium">Auto Risk Classification</span>
+                <span id="con-risk-badge" class="px-2 py-0.5 rounded font-mono text-[11px] font-bold">LOW RISK</span>
+              </div>
+            </div>
+
+            <!-- Fraud & Circular-Transaction Detection Simulation Panel -->
+            <div class="rounded-lg bank-card p-5 space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-bankNavy">Fraud &amp; Circular-Transaction Engine</h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Simulate forensic telemetry scenarios against this dossier</p>
+                </div>
+                <span id="fraud-status-pill" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase shrink-0">CLEAN</span>
+              </div>
+
+              <!-- 4 Simulation Buttons -->
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setFraudScenario('clean')" id="fraud-btn-clean" class="px-2.5 py-2 rounded text-xs font-semibold border text-left transition-colors">
+                  Clean Baseline
+                </button>
+                <button onclick="setFraudScenario('circular')" id="fraud-btn-circular" class="px-2.5 py-2 rounded text-xs font-semibold border text-left transition-colors">
+                  Circular UPI Loop
+                </button>
+                <button onclick="setFraudScenario('pdf_tamper')" id="fraud-btn-pdf_tamper" class="px-2.5 py-2 rounded text-xs font-semibold border text-left transition-colors">
+                  PDF Tampering
+                </button>
+                <button onclick="setFraudScenario('velocity')" id="fraud-btn-velocity" class="px-2.5 py-2 rounded text-xs font-semibold border text-left transition-colors">
+                  Velocity Spike
+                </button>
+              </div>
+
+              <!-- Forensic Diagnostics Readout -->
+              <div id="fraud-diagnostics-box" class="rounded-md border p-3.5 space-y-2 text-xs">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2 (4 cols): Registry Audit Signals & Immutable Compliance Audit Trail -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="rounded-lg bank-card overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-bankBorder bg-bankSlate flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-bankNavy">Registry Signal Attestation</h3>
+                <span class="text-[10px] font-mono text-slate-500">SHA-256 SIGNED</span>
+              </div>
+              <div id="console-audit-rows" class="divide-y divide-bankBorder">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <!-- Immutable Compliance Audit Trail -->
+            <div class="rounded-lg bank-card overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-bankBorder bg-bankNavy text-white flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider">Immutable Compliance Audit Trail</h3>
+                <span class="text-[10px] font-mono text-slate-300">APPEND-ONLY LOG</span>
+              </div>
+              <div id="console-compliance-trail" class="divide-y divide-bankBorder max-h-72 overflow-y-auto">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3 (4 cols): Mandatory Officer Verification Checklist & Sanction Controls -->
+          <div class="lg:col-span-4 rounded-lg bank-card p-5 space-y-4">
+            <div class="pb-3 border-b border-bankBorder">
+              <h3 class="text-sm font-bold text-bankNavy">Mandatory Underwriter Checklist</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Complete all 4 verification controls to enable facility sanction.</p>
+            </div>
+
+            <div id="officer-checklist" class="space-y-2.5">
+              <!-- Populated via JS -->
+            </div>
+
+            <div class="pt-3 border-t border-bankBorder space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono tabular-nums">
+                <span class="text-slate-500">Controls Verified</span>
+                <span id="checklist-progress-txt" class="font-bold text-bankNavy">0 / 4 Completed</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-bankSlate overflow-hidden border border-bankBorder">
+                <div id="checklist-progress-bar" class="h-full bg-bankBlue transition-all duration-300" style="width: 0%"></div>
+              </div>
+
+              <div id="fraud-block-notice" class="hidden rounded-md bg-bankRed-soft border border-red-200 p-3 text-xs text-bankRed font-medium">
+                Sanction locked: Resolve active forensic alert or switch to Clean Baseline before disbursement.
+              </div>
+
+              <button id="btn-approve-loan" onclick="approveAndDisburse()" disabled
+                      class="w-full py-3 px-4 rounded-md font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 bg-slate-200 text-slate-500 cursor-not-allowed">
+                <span>Approve &amp; Sanction via Green Channel</span>
+              </button>
+
+              <button onclick="flagForForensicHold()" class="w-full py-2.5 px-4 rounded-md font-semibold text-xs border border-bankBorder text-bankNavy hover:bg-bankSlate transition-colors">
+                Place Manual Review Hold &amp; Log Remark
+              </button>
+
+              <p class="text-[11px] text-center text-slate-500 font-mono">
+                Audit Actor: EMP-44821 &middot; Dual-Control Enabled
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: INSTITUTIONAL QR CODE                                          -->
+  <!-- ===================================================================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-bankNavy/70 backdrop-blur-[2px] p-4" onclick="if(event.target===this) toggleQrModal(false)">
+    <div class="modal-panel-enter bg-white rounded-xl border border-bankBorder max-w-sm w-full p-6 shadow-bankElevated text-center space-y-4">
+      <div class="flex items-center justify-between border-b border-bankBorder pb-3">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-bankBlue">Branch Counter Verification</span>
+        <button onclick="toggleQrModal(false)" class="p-1 rounded hover:bg-bankSlate text-slate-500 hover:text-bankNavy" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-bankNavy">NeevPravah Digital Trust QR</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Scan at any partner bank desk for instant encrypted dossier retrieval</p>
+      </div>
+
+      <div class="mx-auto w-48 h-48 p-3 rounded-lg bg-white border border-bankNavy flex items-center justify-center">
+        <svg viewBox="0 0 120 120" class="w-full h-full text-bankNavy" fill="currentColor">
+          <rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="14" y="14" width="12" height="12" rx="1"/>
+          <rect x="86" y="6" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="94" y="14" width="12" height="12" rx="1"/>
+          <rect x="6" y="86" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="14" y="94" width="12" height="12" rx="1"/>
+          <rect x="44" y="8" width="8" height="8"/><rect x="56" y="8" width="8" height="8"/><rect x="70" y="8" width="6" height="14"/>
+          <rect x="44" y="22" width="14" height="6"/><rect x="64" y="26" width="12" height="8"/>
+          <rect x="8" y="44" width="12" height="6"/><rect x="26" y="44" width="8" height="14"/><rect x="42" y="42" width="10" height="10" fill="#0052CC"/>
+          <rect x="58" y="42" width="12" height="10" fill="#0F766E"/><rect x="76" y="44" width="14" height="8"/><rect x="98" y="44" width="14" height="8"/>
+          <rect x="10" y="58" width="10" height="14"/><rect x="42" y="58" width="8" height="16"/><rect x="56" y="60" width="14" height="8"/>
+          <rect x="78" y="58" width="8" height="16"/><rect x="94" y="60" width="18" height="8"/>
+          <rect x="24" y="72" width="12" height="8"/><rect x="54" y="74" width="10" height="12"/><rect x="70" y="78" width="14" height="8"/>
+          <rect x="92" y="76" width="8" height="14"/><rect x="106" y="78" width="8" height="14"/>
+          <rect x="44" y="90" width="10" height="10"/><rect x="60" y="92" width="14" height="8"/><rect x="82" y="94" width="10" height="18"/>
+          <rect x="98" y="98" width="14" height="14"/><rect x="44" y="106" width="24" height="8"/>
+        </svg>
+      </div>
+
+      <div class="rounded bg-bankSlate border border-bankBorder p-3 font-mono text-xs space-y-1 tabular-nums">
+        <div class="flex justify-between"><span class="text-slate-500">Reference ID:</span><span id="qr-modal-id" class="font-bold text-bankNavy">NP-2026-88412</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Trust Score:</span><span id="qr-modal-score" class="font-bold text-bankEmerald">9.7 / 10</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">IST Timestamp:</span><span id="qr-modal-time" class="text-slate-700">11:36:00 IST</span></div>
+      </div>
+
+      <button onclick="toggleQrModal(false); openInBankConsole();" class="w-full py-2.5 rounded-md bg-bankNavy hover:bg-bankNavy-deep text-white text-xs font-semibold transition-colors">
+        Simulate Officer Scan in Lender Console &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: GOVERNANCE, BRANCH & REGULATORY INFO                           -->
+  <!-- ===================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-bankNavy/70 backdrop-blur-[2px] p-4" onclick="if(event.target===this) closeInfoModal()">
+    <div class="modal-panel-enter bg-white rounded-xl border border-bankBorder max-w-lg w-full p-6 shadow-bankElevated space-y-4">
+      <div class="flex items-center justify-between border-b border-bankBorder pb-3">
+        <h3 id="info-modal-title" class="text-base font-bold text-bankNavy">Institutional Notice</h3>
+        <button onclick="closeInfoModal()" class="p-1 rounded hover:bg-bankSlate text-slate-500 hover:text-bankNavy" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeInfoModal()" class="px-4 py-2 rounded-md bg-bankNavy text-white text-xs font-semibold hover:bg-bankNavy-deep">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-2.5 rounded-md bg-bankNavy text-white text-xs font-semibold shadow-lg border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-bankEmerald-bright"></span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-COLUMN INSTITUTIONAL FOOTER (#081424)                           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-bankNavy-footer text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Column 1: Corporate & Registration -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-white/10 border border-white/15 flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L4 6v6c0 5.1 3.4 9.7 8 10.9 4.6-1.2 8-5.8 8-10.9V6l-8-4z" />
+                <path d="M9 12.5l2 2 4-4.5" stroke="#159B70" stroke-width="2.2" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-display text-sm font-bold text-white tracking-[-0.01em]">NEEVPRAVAH</p>
+              <p class="text-[10px] uppercase tracking-[0.12em] text-slate-400">Financial Trust Infrastructure</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 font-mono">CIN: U67190DL2024PTC418920<br />AA-TSP Registration: TSP-IN-2026-094</p>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <strong class="text-slate-200">Registered Office:</strong><br />
+            14th Floor, Financial Infrastructure Tower, Bandra Kurla Complex, Mumbai &ndash; 400051, Maharashtra
+          </p>
+        </div>
+
+        <!-- Column 2: Borrowers -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Borrowers</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="selectTopSegment('student'); switchView('pass');" class="hover:text-white transition-colors">Student Trust Pass</button></li>
+            <li><button onclick="selectTopSegment('salaried'); switchView('pass');" class="hover:text-white transition-colors">Freelancer &amp; Salaried Assessment</button></li>
+            <li><button onclick="selectTopSegment('msme'); switchView('pass');" class="hover:text-white transition-colors">MSME Cashflow Score</button></li>
+            <li><button onclick="switchView('affordability')" class="hover:text-white transition-colors">Affordability &amp; Minor Calculator</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Partner Banks -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Partner Banks</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="switchView('console')" class="hover:text-white transition-colors">Underwriter Verification Console</button></li>
+            <li><button onclick="openInfoModal('aa_specs')" class="hover:text-white transition-colors">Account Aggregator API Specs</button></li>
+            <li><button onclick="switchView('console')" class="hover:text-white transition-colors">Fraud &amp; Forensic Engine</button></li>
+            <li><button onclick="switchView('documents')" class="hover:text-white transition-colors">Audit &amp; Registry Compliance</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Governance & Legal -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Governance &amp; Legal</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="openInfoModal('dpdp')" class="hover:text-white transition-colors">Privacy Policy (DPDP Act 2023)</button></li>
+            <li><button onclick="openInfoModal('grievance')" class="hover:text-white transition-colors">Grievance Redressal Officer</button></li>
+            <li><button onclick="openInfoModal('fpc')" class="hover:text-white transition-colors">Fair Practices Code</button></li>
+            <li><button onclick="openInfoModal('sachet')" class="hover:text-white transition-colors">RBI Sachet Portal</button></li>
+            <li><button onclick="openInfoModal('consent')" class="hover:text-white transition-colors">Consent Revocation</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Regulatory Disclaimer Strip -->
+      <div class="mt-10 pt-6 border-t border-slate-800 space-y-2 text-[11px] text-slate-400 leading-relaxed">
+        <p>
+          <strong class="text-slate-200">Regulatory Disclaimer:</strong> NeevPravah is a Financial Trust Assessment &amp; Technology Infrastructure platform operating as an Account Aggregator Technology Service Provider (AA-TSP). NeevPravah is not a bank or NBFC, does not accept public deposits, and does not directly lend or guarantee loan approval. All credit sanctions, interest rates, and disbursements remain at the sole underwriting discretion of regulated partner lending institutions.
+        </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 font-mono text-[10px] text-slate-500">
+          <span>&copy; 2026 NeevPravah Financial Infrastructure Pvt. Ltd. All rights reserved.</span>
+          <span>ISO/IEC 27001:2022 &middot; DPDP Act 2023 Compliant &middot; Sahamati Ecosystem</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & INTERACTIVE STATE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. PERSONA PRESETS & DATA
+    // -----------------------------------------------------------------------
+    const PERSONA_CONFIG = {
+      student: {
+        label: 'Student / Minor',
+        applicantName: 'Aarav Sharma',
+        refId: 'NP-2026-88412',
+        cardTitle: 'Student / Thin-File Profile',
+        heroScore: '9.7',
+        heroRange: '₹2,000 – ₹25,000',
+        ledger: [
+          { title: 'CKYC', source: 'DigiLocker' },
+          { title: 'Parent Income', source: 'Verified' },
+          { title: 'FD Buffer', source: '₹15,000' },
+          { title: 'Savings Surplus', source: '50%' },
+        ],
+        inflowLabel: 'Monthly Allowance / Verified Inflow',
+        loan: { min: 500, max: 25000, step: 500, default: 2000 },
+        inflow: { min: 500, max: 10000, step: 100, default: 1000 },
+        spendDefault: 500,
+        spendStep: 50,
+        defaultTenure: 4,
+        minorDefault: true,
+        fdBuffer: '₹15,000',
+        streak: '9 Months',
+        history6m: [
+          { m: 'Jun', inflow: 1000, spend: 520 },
+          { m: 'Jul', inflow: 1000, spend: 480 },
+          { m: 'Aug', inflow: 1050, spend: 510 },
+          { m: 'Sep', inflow: 1000, spend: 490 },
+          { m: 'Oct', inflow: 1000, spend: 500 },
+          { m: 'Nov', inflow: 1000, spend: 500 },
+        ],
+        boosters: [
+          { id: 'b1', label: 'CKYC & Aadhaar (DigiLocker)', points: 2.5, checked: true },
+          { id: 'b2', label: 'Linked Fixed Deposit (₹15,000)', points: 1.8, checked: true },
+          { id: 'b3', label: 'Parent Income Certificate', points: 1.5, checked: true },
+          { id: 'b4', label: '6-Month Savings Consistency', points: 1.2, checked: true },
+        ],
+      },
+      salaried: {
+        label: 'Salaried',
+        applicantName: 'Ananya Iyer',
+        refId: 'NP-2026-64310',
+        cardTitle: 'Salaried Individual Profile',
+        heroScore: '9.4',
+        heroRange: '₹50,000 – ₹10,00,000',
+        ledger: [
+          { title: 'CKYC & PAN', source: 'DigiLocker' },
+          { title: 'Salary Credit', source: 'AA Verified' },
+          { title: 'EPFO / UAN', source: 'Active 38m' },
+          { title: 'Savings Surplus', source: '50%' },
+        ],
+        inflowLabel: 'Monthly Net Salary Credit',
+        loan: { min: 25000, max: 1000000, step: 25000, default: 150000 },
+        inflow: { min: 15000, max: 200000, step: 5000, default: 60000 },
+        spendDefault: 30000,
+        spendStep: 1000,
+        defaultTenure: 6,
+        minorDefault: false,
+        fdBuffer: '₹1,20,000',
+        streak: '24 Months',
+        history6m: [
+          { m: 'Jun', inflow: 60000, spend: 31000 },
+          { m: 'Jul', inflow: 60000, spend: 29500 },
+          { m: 'Aug', inflow: 60000, spend: 30500 },
+          { m: 'Sep', inflow: 62000, spend: 29000 },
+          { m: 'Oct', inflow: 60000, spend: 31500 },
+          { m: 'Nov', inflow: 60000, spend: 30000 },
+        ],
+        boosters: [
+          { id: 'b1', label: 'CKYC & PAN Registry Match', points: 2.5, checked: true },
+          { id: 'b2', label: 'Verified Salary Credit (AA)', points: 2.0, checked: true },
+          { id: 'b3', label: 'EPFO / UAN Active Track', points: 1.4, checked: true },
+          { id: 'b4', label: 'ITR / Form 16 Attested', points: 0.9, checked: true },
+        ],
+      },
+      msme: {
+        label: 'MSME / Business',
+        applicantName: 'Mehta Precision Works',
+        refId: 'NP-2026-51904',
+        cardTitle: 'MSME / Proprietor Profile',
+        heroScore: '9.6',
+        heroRange: '₹2,00,000 – ₹50,00,000',
+        ledger: [
+          { title: 'GSTN Filings', source: '12/12 On-Time' },
+          { title: 'ITR-3 Audit', source: '2 AY Verified' },
+          { title: 'UPI & Current A/C', source: 'AA Telemetry' },
+          { title: 'Cheque Returns', source: 'Zero (18m)' },
+        ],
+        inflowLabel: 'Monthly Bank & UPI Revenue',
+        loan: { min: 100000, max: 5000000, step: 100000, default: 500000 },
+        inflow: { min: 50000, max: 1000000, step: 25000, default: 250000 },
+        spendDefault: 125000,
+        spendStep: 5000,
+        defaultTenure: 12,
+        minorDefault: false,
+        fdBuffer: '₹4,50,000',
+        streak: '18 Months',
+        history6m: [
+          { m: 'Jun', inflow: 240000, spend: 128000 },
+          { m: 'Jul', inflow: 255000, spend: 132000 },
+          { m: 'Aug', inflow: 245000, spend: 120000 },
+          { m: 'Sep', inflow: 260000, spend: 130000 },
+          { m: 'Oct', inflow: 270000, spend: 135000 },
+          { m: 'Nov', inflow: 250000, spend: 125000 },
+        ],
+        boosters: [
+          { id: 'b1', label: 'GSTN 12-Month Filings', points: 2.5, checked: true },
+          { id: 'b2', label: '2-Year Business ITR-3', points: 1.7, checked: true },
+          { id: 'b3', label: 'UPI & Current A/C Cashflow', points: 1.6, checked: true },
+          { id: 'b4', label: 'Zero Cheque Bounce Record', points: 1.1, checked: true },
+        ],
+      },
+    };
+
+    const DOCUMENTS_DATA = [
+      {
+        id: 'doc-ckyc',
+        name: 'Aadhaar & PAN CKYC Bundle',
+        category: 'Identity & KYC',
+        source: 'CKYC Registry / DigiLocker',
+        status: 'Verified',
+        updatedAt: '27 Nov 2026, 11:18 IST',
+        aiExtracted: {
+          parser: 'NeevDoc-OCR v3.1',
+          confidence: '99.4%',
+          fields: {
+            'Full Name': 'Aarav Sharma',
+            'PAN Masked': 'XXXXX4821K',
+            'DOB': '14-08-2007 (Minor Guardrail)',
+            'Address Pincode': '400051 (Mumbai)',
+          },
+        },
+        registryProof: 'CKYC Ref #IN-8841209941 matched against UIDAI XML signature and NSDL PAN master.',
+      },
+      {
+        id: 'doc-aa',
+        name: '6-Month Bank Telemetry (AA FIP)',
+        category: 'Cashflow & Banking',
+        source: 'Sahamati Account Aggregator',
+        status: 'Verified',
+        updatedAt: '27 Nov 2026, 11:20 IST',
+        aiExtracted: {
+          parser: 'AA-JSON Telemetry Engine',
+          confidence: '100.0%',
+          fields: {
+            'Bank / FIP': 'HDFC Bank Ltd.',
+            'Account Type': 'Student Savings (XX9042)',
+            'Avg Monthly Inflow': '₹1,000',
+            'Avg Net Surplus': '₹500 (50%)',
+          },
+        },
+        registryProof: 'Direct digitally-signed JSON payload received via ReBIT AA schema v2.0. Zero PDF manipulation risk.',
+      },
+      {
+        id: 'doc-fd',
+        name: 'Fixed Deposit Holding Receipt',
+        category: 'Liquid Buffer',
+        source: 'Core Bank Deposit API',
+        status: 'Verified',
+        updatedAt: '27 Nov 2026, 11:12 IST',
+        aiExtracted: {
+          parser: 'NeevDoc-OCR v3.1',
+          confidence: '97.8%',
+          fields: {
+            'Deposit Receipt No': 'FD-2025-774102',
+            'Principal Balance': '₹15,000',
+            'Maturity Date': '19-09-2027',
+            'Existing Lien': 'None',
+          },
+        },
+        registryProof: 'Confirmed unencumbered active deposit via partner bank CBS deposit inquiry API.',
+      },
+      {
+        id: 'doc-guardian',
+        name: 'Parent Income & Guardian Consent',
+        category: 'Guardian Compliance',
+        source: 'State e-District & Aadhaar eSign',
+        status: 'Verified',
+        updatedAt: '27 Nov 2026, 11:15 IST',
+        aiExtracted: {
+          parser: 'NeevDoc-OCR v3.1',
+          confidence: '96.9%',
+          fields: {
+            'Guardian Name': 'Rajesh Sharma',
+            'Annual Declared Income': '₹8,40,000',
+            'Certificate ID': 'MH-INC-2026-39014',
+            'Relationship': 'Father / Natural Guardian',
+          },
+        },
+        registryProof: 'State e-District verification code matched; eSign consent hash 0x1f88...9d04 recorded.',
+      },
+      {
+        id: 'doc-edu',
+        name: 'Institutional Bonafide & Fee Memo',
+        category: 'End-Use Verification',
+        source: 'DigiLocker / Academic Registry',
+        status: 'Pending',
+        updatedAt: '27 Nov 2026, 10:55 IST',
+        aiExtracted: {
+          parser: 'NeevDoc-OCR v3.1',
+          confidence: '94.2%',
+          fields: {
+            'Institution': 'St. Xavier Technical Jr. College',
+            'Academic Year': '2026–2027',
+            'Enrollment ID': 'SX-2026-1182',
+            'Fee Head': 'Lab & Exam Equipment',
+          },
+        },
+        registryProof: 'Awaiting automated API confirmation from NAD / Academic Depository; manual officer check optional.',
+      },
+      {
+        id: 'doc-utility',
+        name: 'Secondary Utility Address Bill',
+        category: 'Supplementary Address',
+        source: 'BBPS / Utility Biller API',
+        status: 'Needs Attention',
+        updatedAt: '27 Nov 2026, 10:42 IST',
+        aiExtracted: {
+          parser: 'NeevDoc-OCR v3.1',
+          confidence: '81.5%',
+          fields: {
+            'Consumer Name': 'R. K. Sharma',
+            'Biller': 'BEST Undertaking',
+            'Bill Month': 'October 2026',
+            'Name Match Warning': 'Initials abbreviated vs Aadhaar',
+          },
+        },
+        registryProof: 'Minor name abbreviation mismatch detected between utility bill and CKYC; CKYC primary address remains valid.',
+      },
+    ];
+
+    const FRAUD_SCENARIOS = {
+      clean: {
+        pill: 'CLEAN',
+        pillClass: 'bg-bankEmerald-soft text-bankEmerald border border-emerald-200',
+        boxClass: 'bg-bankEmerald-soft border-emerald-200 text-slate-800',
+        title: 'No Forensic Anomalies Detected',
+        riskLabel: 'LOW RISK · GREEN CHANNEL',
+        riskClass: 'bg-bankEmerald-soft text-bankEmerald border border-emerald-200',
+        blockSanction: false,
+        findings: [
+          'Zero circular self-transfers across linked UPI VPAs',
+          'All AA payloads verified with valid FIP digital signatures',
+          'Inflow velocity variance within 1.1x 6-month moving average',
+        ],
+      },
+      circular: {
+        pill: 'HIGH ALERT',
+        pillClass: 'bg-bankRed-soft text-bankRed border border-red-200',
+        boxClass: 'bg-bankRed-soft border-red-200 text-slate-800',
+        title: 'Circular UPI Loop Detected (3-Hop Wash)',
+        riskLabel: 'HIGH RISK · FORENSIC HOLD',
+        riskClass: 'bg-bankRed-soft text-bankRed border border-red-200',
+        blockSanction: true,
+        findings: [
+          '₹14,500 routed A -> B -> C -> A within 42 minutes on 19 Nov 2026',
+          'Inflated apparent monthly inflow by 310% prior to score generation',
+          'Counterparty VPA devices share identical hardware fingerprint',
+        ],
+      },
+      pdf_tamper: {
+        pill: 'TAMPER ALERT',
+        pillClass: 'bg-bankRed-soft text-bankRed border border-red-200',
+        boxClass: 'bg-bankRed-soft border-red-200 text-slate-800',
+        title: 'PDF Metadata & Font Layer Anomaly',
+        riskLabel: 'REJECT · DOCUMENT TAMPER',
+        riskClass: 'bg-bankRed-soft text-bankRed border border-red-200',
+        blockSanction: true,
+        findings: [
+          'Uploaded statement producer tag shows desktop PDF editor modification',
+          'Closing balance font kerning diverges from bank core statement template',
+          'Reconciliation against live AA JSON shows ₹18,200 discrepancy',
+        ],
+      },
+      velocity: {
+        pill: 'WARNING',
+        pillClass: 'bg-bankAmber-soft text-bankAmber border border-amber-200',
+        boxClass: 'bg-bankAmber-soft border-amber-200 text-slate-800',
+        title: 'Sudden Credit Velocity Spike (4.2x)',
+        riskLabel: 'MODERATE · ENHANCED DUE DILIGENCE',
+        riskClass: 'bg-bankAmber-soft text-bankAmber border border-amber-200',
+        blockSanction: false,
+        findings: [
+          'Last 10 days inflow exceeded 6-month baseline by 420%',
+          'Source identified as unverified P2P transfers rather than regular allowance/salary',
+          'Officer must verify source-of-funds explanation before sanction',
+        ],
+      },
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. SHARED APPLICATION STATE
+    // -----------------------------------------------------------------------
+    const state = {
+      activeView: 'overview',
+      persona: 'student',
+      loan: 2000,
+      inflow: 1000,
+      spend: 500,
+      tenureMonths: 4,
+      minorMode: true,
+      boosters: JSON.parse(JSON.stringify(PERSONA_CONFIG.student.boosters)),
+      calculatedScore: 9.7,
+      surplus: 500,
+      months: 4,
+      docFilter: 'all',
+      selectedDocId: 'doc-ckyc',
+      consoleApplicantId: 'NP-2026-88412',
+      fraudScenario: 'clean',
+      lang: 'EN',
+      auditLog: [
+        { ts: '11:18:04 IST', actor: 'SYSTEM / AA-TSP', action: 'FIP telemetry pulled & SHA-256 sealed (0x7e4a...c209)' },
+        { ts: '11:19:12 IST', actor: 'CKYC REGISTRY', action: 'Identity & guardian CKYC match confirmed' },
+        { ts: '11:20:45 IST', actor: 'FORENSIC ENGINE', action: 'Clean baseline verified across 180-day ledger' },
+      ],
+    };
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. TWO-TIER NAVIGATION & VIEW ROUTER
+    // -----------------------------------------------------------------------
+    function switchView(viewName) {
+      state.activeView = viewName;
+      const views = ['overview', 'pass', 'affordability', 'documents', 'console'];
+
+      views.forEach((v) => {
+        const panel = document.getElementById(`view-${v}`);
+        if (panel) panel.classList.toggle('hidden', v !== viewName);
+
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) {
+          navBtn.className = v === viewName
+            ? 'px-3.5 py-2 rounded-md text-sm font-semibold transition-colors bg-bankBlue-soft text-bankBlue'
+            : 'px-3.5 py-2 rounded-md text-sm font-semibold transition-colors text-slate-600 hover:text-bankNavy hover:bg-bankSlate';
+        }
+
+        const mobBtn = document.getElementById(`mob-${v}`);
+        if (mobBtn) {
+          mobBtn.className = v === viewName
+            ? 'px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors bg-bankNavy text-white border-bankNavy'
+            : 'px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap border transition-colors bg-white text-slate-600 border-bankBorder';
+        }
+      });
+
+      if (viewName === 'pass') renderTrustPassView();
+      if (viewName === 'affordability') syncAffordabilityView();
+      if (viewName === 'documents') renderDocumentsView();
+      if (viewName === 'console') renderBankConsole();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectTopSegment(personaKey) {
+      setPersona(personaKey);
+      if (state.activeView !== 'overview' && state.activeView !== 'pass' && state.activeView !== 'affordability') {
+        switchView('overview');
+      } else {
+        if (state.activeView === 'pass') renderTrustPassView();
+        if (state.activeView === 'affordability') syncAffordabilityView();
+      }
+      showToast(`Switched segment to ${PERSONA_CONFIG[personaKey].label}`);
+    }
+
+    function toggleLoginDropdown(forceState) {
+      const menu = document.getElementById('login-dropdown-menu');
+      const btn = document.getElementById('login-dropdown-btn');
+      const isHidden = menu.classList.contains('hidden');
+      const nextShow = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      menu.classList.toggle('hidden', !nextShow);
+      btn.setAttribute('aria-expanded', String(nextShow));
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('login-dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        toggleLoginDropdown(false);
+      }
+    });
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'EN' ? 'HI' : 'EN';
+      const btn = document.getElementById('lang-toggle-btn');
+      btn.textContent = state.lang === 'EN' ? 'EN / हिन्दी' : 'हिन्दी / EN';
+      showToast(state.lang === 'HI' ? 'हिन्दी भाषा प्रीव्यू सक्रिय (UI Labels English में मानक)' : 'Language set to Institutional English (EN)');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. PERSONA ENGINE & HERO TRUST CARD
+    // -----------------------------------------------------------------------
+    function setPersona(personaKey) {
+      state.persona = personaKey;
+      const cfg = PERSONA_CONFIG[personaKey];
+
+      ['student', 'salaried', 'msme'].forEach((k) => {
+        const pill = document.getElementById(`hero-persona-${k}`);
+        if (!pill) return;
+        pill.className = k === personaKey
+          ? 'flex-1 sm:flex-none px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-colors bg-bankNavy text-white'
+          : 'flex-1 sm:flex-none px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:text-bankNavy';
+      });
+
+      document.getElementById('hero-card-profile').textContent = cfg.cardTitle;
+      document.getElementById('hero-card-sub').textContent = `REF: ${cfg.refId}`;
+      document.getElementById('hero-card-score').textContent = cfg.heroScore;
+      document.getElementById('hero-card-range').textContent = cfg.heroRange;
+
+      // Render 2x2 Verification Ledger
+      document.getElementById('hero-card-ledger').innerHTML = cfg.ledger
+        .map((item) => `
+          <div class="trust-card-ledger-tile flex items-start gap-2.5 p-2.5 rounded-md">
+            <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-white truncate">${item.title}</p>
+              <p class="text-[10px] font-mono text-slate-300 truncate">${item.source}</p>
+            </div>
+          </div>
+        `).join('');
+
+      // Sync simulator state
+      state.loan = cfg.loan.default;
+      state.inflow = cfg.inflow.default;
+      state.spend = cfg.spendDefault;
+      state.tenureMonths = cfg.defaultTenure;
+      state.minorMode = cfg.minorDefault;
+      state.boosters = JSON.parse(JSON.stringify(cfg.boosters));
+
+      const sLoan = document.getElementById('slider-loan');
+      sLoan.min = cfg.loan.min;
+      sLoan.max = cfg.loan.max;
+      sLoan.step = cfg.loan.step;
+      sLoan.value = state.loan;
+      document.getElementById('min-loan-lbl').textContent = formatINR(cfg.loan.min);
+      document.getElementById('max-loan-lbl').textContent = formatINR(cfg.loan.max);
+
+      const sInflow = document.getElementById('slider-inflow');
+      sInflow.min = cfg.inflow.min;
+      sInflow.max = cfg.inflow.max;
+      sInflow.step = cfg.inflow.step;
+      sInflow.value = state.inflow;
+      document.getElementById('lbl-inflow').textContent = cfg.inflowLabel;
+      document.getElementById('min-inflow-lbl').textContent = formatINR(cfg.inflow.min);
+      document.getElementById('max-inflow-lbl').textContent = formatINR(cfg.inflow.max);
+
+      const sSpend = document.getElementById('slider-spend');
+      sSpend.min = 0;
+      sSpend.max = state.inflow;
+      sSpend.step = cfg.spendStep;
+      sSpend.value = state.spend;
+
+      document.getElementById('sim-mode-badge').textContent = cfg.label;
+      const minorToggle = document.getElementById('toggle-minor-mode');
+      if (minorToggle) minorToggle.checked = state.minorMode;
+
+      renderSimBoosters();
+      recalculateScoreAndUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SIMULATOR ENGINE
+    // -----------------------------------------------------------------------
+    function renderSimBoosters() {
+      const container = document.getElementById('sim-boosters-container');
+      container.innerHTML = state.boosters
+        .map((b, idx) => `
+          <label class="flex items-center justify-between gap-2 p-3 rounded-md border cursor-pointer transition-colors ${
+            b.checked ? 'bg-bankBlue-soft/70 border-blue-200' : 'bg-bankSlate border-bankBorder hover:bg-slate-100'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleBooster(${idx})"
+                     class="w-4 h-4 rounded text-bankBlue focus:ring-bankBlue border-slate-300 cursor-pointer shrink-0" />
+              <span class="text-xs font-semibold text-bankNavy truncate">${b.label}</span>
+            </div>
+            <span class="text-[11px] font-mono font-bold tabular-nums ${b.checked ? 'text-bankEmerald' : 'text-slate-400'} shrink-0">+${b.points.toFixed(1)}</span>
+          </label>
+        `).join('');
+    }
+
+    function toggleBooster(idx) {
+      state.boosters[idx].checked = !state.boosters[idx].checked;
+      renderSimBoosters();
+      recalculateScoreAndUI();
+      if (state.activeView === 'pass') renderTrustPassView();
+    }
+
+    function handleSliderChange() {
+      const sLoan = document.getElementById('slider-loan');
+      const sInflow = document.getElementById('slider-inflow');
+      const sSpend = document.getElementById('slider-spend');
+
+      state.loan = parseInt(sLoan.value, 10);
+      state.inflow = parseInt(sInflow.value, 10);
+      sSpend.max = state.inflow;
+      if (parseInt(sSpend.value, 10) > state.inflow) sSpend.value = state.inflow;
+      state.spend = parseInt(sSpend.value, 10);
+
+      recalculateScoreAndUI();
+    }
+
+    function recalculateScoreAndUI() {
+      const surplus = Math.max(0, state.inflow - state.spend);
+      const savingsRate = state.inflow > 0 ? surplus / state.inflow : 0;
+      const months = surplus > 0 ? Math.ceil(state.loan / surplus) : 0;
+
+      const boosterPoints = state.boosters.reduce((acc, b) => acc + (b.checked ? b.points : 0), 0);
+      let cashflowPoints = 0.2;
+      if (surplus > 0) {
+        const baseDiscipline = 0.7;
+        const savingsBonus = Math.min(1.5, savingsRate * 3.0);
+        const tenureBonus = months <= 6 ? 0.5 : months <= 12 ? 0.3 : 0.1;
+        cashflowPoints = baseDiscipline + savingsBonus + tenureBonus;
+      }
+
+      state.calculatedScore = parseFloat(Math.min(9.9, Math.max(1.0, boosterPoints + cashflowPoints)).toFixed(1));
+      state.surplus = surplus;
+      state.months = months;
+
+      document.getElementById('val-loan').textContent = formatINR(state.loan);
+      document.getElementById('val-inflow').textContent = formatINR(state.inflow);
+      document.getElementById('val-spend').textContent = formatINR(state.spend);
+      document.getElementById('max-spend-lbl').textContent = `${formatINR(state.inflow)} (100% of Inflow)`;
+
+      const arcEl = document.getElementById('sim-gauge-arc');
+      arcEl.style.strokeDashoffset = (282.74 * (1 - state.calculatedScore / 10)).toFixed(2);
+
+      const tierPill = document.getElementById('sim-tier-pill');
+      if (state.calculatedScore >= 8.0 && surplus > 0) {
+        arcEl.style.stroke = '#0F766E';
+        tierPill.textContent = 'Tier 1 · Standard Green Channel';
+        tierPill.className = 'mt-1 inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold bg-bankEmerald-soft text-bankEmerald border border-emerald-200';
+      } else if (state.calculatedScore >= 6.0 && surplus > 0) {
+        arcEl.style.stroke = '#0052CC';
+        tierPill.textContent = 'Tier 2 · Standard Credit Review';
+        tierPill.className = 'mt-1 inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold bg-bankBlue-soft text-bankBlue border border-blue-200';
+      } else {
+        arcEl.style.stroke = '#B45309';
+        tierPill.textContent = 'Tier 3 · Additional Proofs Required';
+        tierPill.className = 'mt-1 inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold bg-bankAmber-soft text-bankAmber border border-amber-200';
+      }
+
+      document.getElementById('sim-score-value').textContent = state.calculatedScore.toFixed(1);
+      const pctStr = Math.round(savingsRate * 100);
+      document.getElementById('sim-surplus-val').innerHTML = `${formatINR(surplus)}<span class="text-xs font-normal text-slate-500">/mo</span>`;
+      document.getElementById('sim-surplus-pct').textContent = `${pctStr}% savings rate`;
+
+      const timelinePills = document.getElementById('sim-timeline-pills');
+      const schedTag = document.getElementById('sim-schedule-tag');
+
+      if (surplus <= 0) {
+        document.getElementById('sim-months-val').textContent = 'N/A';
+        document.getElementById('sim-emi-val').textContent = 'Reduce spend to unlock';
+        schedTag.textContent = 'Insufficient Surplus';
+        schedTag.className = 'text-[11px] font-mono text-bankRed font-semibold';
+        timelinePills.innerHTML = `<div class="w-full text-xs text-bankRed bg-bankRed-soft border border-red-200 rounded p-2.5">Monthly expenditure equals inflow. Reduce expenditure to establish positive repayment capacity.</div>`;
+      } else {
+        const monthlyInstallment = Math.ceil(state.loan / months);
+        document.getElementById('sim-months-val').textContent = `${months} ${months === 1 ? 'Month' : 'Months'}`;
+        document.getElementById('sim-emi-val').textContent = `@ ${formatINR(monthlyInstallment)}/mo`;
+
+        schedTag.textContent = months <= 6 ? 'Within Guardrail' : months <= 12 ? 'Moderate Horizon' : 'Extended Horizon';
+        schedTag.className = months <= 6 ? 'text-[11px] font-mono text-bankEmerald font-semibold' : 'text-[11px] font-mono text-bankBlue font-semibold';
+
+        const displayCount = Math.min(months, 4);
+        let html = '';
+        for (let i = 1; i <= displayCount; i++) {
+          html += `
+            <div class="flex-1 min-w-[76px] px-2.5 py-2 rounded bg-bankEmerald-soft border border-emerald-200 text-center">
+              <div class="text-[10px] font-mono text-slate-500">Month ${i}</div>
+              <div class="text-xs font-mono font-bold text-bankEmerald tabular-nums">${formatINR(monthlyInstallment)}</div>
+            </div>`;
+        }
+        if (months > 4) {
+          html += `
+            <div class="flex-1 min-w-[76px] px-2.5 py-2 rounded bg-bankSlate border border-bankBorder text-center">
+              <div class="text-[10px] font-mono text-slate-500">+${months - 4} more</div>
+              <div class="text-xs font-mono font-semibold text-bankNavy">Settled</div>
+            </div>`;
+        }
+        timelinePills.innerHTML = html;
+      }
+    }
+
+    function generateTrustPass() {
+      showToast('Borrower Trust Pass synchronized with simulator telemetry');
+      switchView('pass');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. VIEW 2: BORROWER DASHBOARD & 8-FACTOR BREAKDOWN
+    // -----------------------------------------------------------------------
+    function renderTrustPassView() {
+      const cfg = PERSONA_CONFIG[state.persona];
+      const savingsPct = state.inflow > 0 ? Math.round((state.surplus / state.inflow) * 100) : 0;
+      const spendPct = 100 - savingsPct;
+
+      document.getElementById('pass-persona-label').textContent = `${cfg.label} Profile`;
+      document.getElementById('pass-applicant-name').textContent = cfg.applicantName;
+      document.getElementById('pass-ref-id-btn').textContent = `ID: ${cfg.refId}`;
+      document.getElementById('qr-modal-id').textContent = cfg.refId;
+      document.getElementById('pass-loan-amt').textContent = formatINR(state.loan);
+      document.getElementById('pass-tenure-lbl').textContent = state.months > 0 ? `${state.months} Months` : 'Adjust Surplus';
+      document.getElementById('pass-score-val').textContent = state.calculatedScore.toFixed(1);
+      document.getElementById('qr-modal-score').textContent = `${state.calculatedScore.toFixed(1)} / 10`;
+
+      const passArc = document.getElementById('pass-gauge-arc');
+      passArc.style.strokeDashoffset = (282.74 * (1 - state.calculatedScore / 10)).toFixed(2);
+      passArc.style.stroke = state.calculatedScore >= 8.0 ? '#159B70' : state.calculatedScore >= 6.0 ? '#0052CC' : '#B45309';
+
+      const tierBadge = document.getElementById('pass-tier-badge');
+      if (state.calculatedScore >= 8.0) {
+        tierBadge.textContent = 'TIER 1: GREEN CHANNEL READY';
+        tierBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-bankEmerald text-white text-xs font-bold tracking-wide';
+      } else {
+        tierBadge.textContent = 'TIER 2: STANDARD UNDERWRITING';
+        tierBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-bankBlue text-white text-xs font-bold tracking-wide';
+      }
+
+      // 6 Cashflow Telemetry Cards
+      const foir = state.inflow > 0 ? Math.round((state.spend / state.inflow) * 100) : 100;
+      const telemetryCards = [
+        { label: 'Monthly Inflow', value: formatINR(state.inflow), sub: 'AA Verified Credit', cls: 'text-bankNavy' },
+        { label: 'Verified Outflow', value: formatINR(state.spend), sub: 'Essential & UPI', cls: 'text-slate-700' },
+        { label: 'Net Savings Surplus', value: formatINR(state.surplus), sub: `${savingsPct}% Retention`, cls: 'text-bankEmerald' },
+        { label: 'Outflow Ratio', value: `${foir}%`, sub: foir <= 60 ? 'Disciplined' : 'Elevated', cls: foir <= 60 ? 'text-bankEmerald' : 'text-bankAmber' },
+        { label: 'Liquid FD Buffer', value: cfg.fdBuffer, sub: 'Unencumbered', cls: 'text-bankNavy' },
+        { label: 'Positive Streak', value: cfg.streak, sub: 'Zero Overdrafts', cls: 'text-bankEmerald' },
+      ];
+
+      document.getElementById('pass-telemetry-grid').innerHTML = telemetryCards
+        .map((c) => `
+          <div class="rounded-lg bank-card bank-card-hover p-3.5">
+            <p class="text-[11px] font-semibold text-bankText-secondary truncate">${c.label}</p>
+            <p class="text-base sm:text-lg font-bold font-mono tabular-nums ${c.cls} mt-1">${c.value}</p>
+            <p class="text-[10px] font-mono text-slate-400 mt-0.5 truncate">${c.sub}</p>
+          </div>
+        `).join('');
+
+      // 6-Month Bar Chart
+      const history = cfg.history6m.map((h, idx) =>
+        idx === cfg.history6m.length - 1 ? { m: h.m, inflow: state.inflow, spend: state.spend } : h
+      );
+      const maxVal = Math.max(...history.map((h) => Math.max(h.inflow, h.spend)), 1);
+
+      document.getElementById('pass-barchart').innerHTML = history
+        .map((h) => {
+          const inPct = Math.max(8, Math.round((h.inflow / maxVal) * 100));
+          const spPct = Math.max(4, Math.round((h.spend / maxVal) * 100));
+          const net = Math.max(0, h.inflow - h.spend);
+          const netPct = Math.max(4, Math.round((net / maxVal) * 100));
+          return `
+            <div class="flex flex-col items-center h-full justify-end gap-1.5">
+              <div class="w-full flex items-end justify-center gap-1 h-36 px-1">
+                <div style="height:${inPct}%" class="w-3 sm:w-3.5 bg-bankNavy rounded-t-sm" title="Inflow: ${formatINR(h.inflow)}"></div>
+                <div style="height:${spPct}%" class="w-3 sm:w-3.5 bg-slate-400 rounded-t-sm" title="Outflow: ${formatINR(h.spend)}"></div>
+                <div style="height:${netPct}%" class="w-3 sm:w-3.5 bg-bankEmerald-bright rounded-t-sm" title="Surplus: ${formatINR(net)}"></div>
+              </div>
+              <span class="text-[11px] font-mono text-slate-600">${h.m}</span>
+            </div>
+          `;
+        }).join('');
+
+      document.getElementById('pass-inflow-txt').textContent = formatINR(state.inflow);
+      document.getElementById('pass-surplus-ratio-txt').textContent = `${savingsPct}% Net Savings Surplus`;
+
+      const barSpend = document.getElementById('pass-bar-spend');
+      const barSurplus = document.getElementById('pass-bar-surplus');
+      barSpend.style.width = `${spendPct}%`;
+      barSpend.textContent = spendPct >= 18 ? `Spend ${formatINR(state.spend)}` : '';
+      barSurplus.style.width = `${savingsPct}%`;
+      barSurplus.textContent = savingsPct >= 18 ? `Surplus ${formatINR(state.surplus)}` : '';
+
+      // Boosters list
+      document.getElementById('pass-boosters-list').innerHTML = state.boosters
+        .map((b, idx) => `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md border cursor-pointer transition-colors ${
+            b.checked ? 'bg-bankEmerald-soft/70 border-emerald-200' : 'bg-bankSlate border-bankBorder hover:bg-slate-100'
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleBooster(${idx})"
+                     class="w-4 h-4 rounded text-bankEmerald focus:ring-bankEmerald border-slate-300 cursor-pointer shrink-0" />
+              <span class="text-xs font-semibold text-bankNavy truncate">${b.label}</span>
+            </div>
+            <span class="text-[11px] font-mono font-bold tabular-nums ${b.checked ? 'text-bankEmerald' : 'text-slate-400'}">+${b.points.toFixed(1)}</span>
+          </label>
+        `).join('');
+
+      // 8-Factor Explainable Breakdown
+      const factors8 = [
+        { title: '1. Identity & CKYC', metric: state.boosters[0]?.checked ? '100% Matched' : 'Pending', weight: '15%', source: 'CKYC / DigiLocker', ok: state.boosters[0]?.checked, desc: 'Aadhaar eKYC & PAN cryptographic checksum verified.' },
+        { title: '2. Savings Velocity', metric: `${savingsPct}% Surplus`, weight: '20%', source: 'Account Aggregator', ok: savingsPct >= 25, desc: 'Consistent positive net retention across monthly inflows.' },
+        { title: '3. Account Vintage', metric: cfg.streak, weight: '10%', source: 'FIP Account Info', ok: true, desc: 'Continuous active banking history with zero dormant gaps.' },
+        { title: '4. Liquid Backing (FD)', metric: state.boosters[1]?.checked ? cfg.fdBuffer : 'Unlinked', weight: '15%', source: 'Core Deposit API', ok: state.boosters[1]?.checked, desc: 'Soft liquidity buffer verified without physical pledge.' },
+        { title: '5. Income / Guardian Proof', metric: state.boosters[2]?.checked ? 'Attested' : 'Pending', weight: '15%', source: 'e-District / ITR', ok: state.boosters[2]?.checked, desc: 'Verified income certificate or statutory tax filing.' },
+        { title: '6. Bill & UPI Discipline', metric: '0 Late Events', weight: '10%', source: 'NPCI / BBPS', ok: true, desc: 'Timely recurring utility & institutional fee settlements.' },
+        { title: '7. Over-Leverage Guard', metric: `${foir}% Outflow`, weight: '10%', source: 'Underwriting Rule', ok: foir <= 70, desc: 'Monitors post-installment disposable cashflow adequacy.' },
+        { title: '8. Forensic Cleanliness', metric: '0 Anomalies', weight: '5%', source: 'Forensic Engine', ok: true, desc: 'No circular UPI loops or statement tampering markers.' },
+      ];
+
+      document.getElementById('pass-8factors-grid').innerHTML = factors8
+        .map((f) => `
+          <div class="rounded-lg bank-card bank-card-hover p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold text-bankText-secondary">${f.title}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold ${
+                  f.ok ? 'bg-bankEmerald-soft text-bankEmerald border border-emerald-200' : 'bg-bankAmber-soft text-bankAmber border border-amber-200'
+                }">${f.ok ? 'VERIFIED' : 'REVIEW'}</span>
+              </div>
+              <p class="text-base font-bold text-bankNavy font-mono tabular-nums mt-1.5">${f.metric}</p>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${f.desc}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-bankBorder flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>${f.source}</span>
+              <span class="font-bold text-bankNavy">Wt: ${f.weight}</span>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. VIEW 3: SMART LOAN & GUARDIAN-SUPPORTED AFFORDABILITY CALCULATOR
+    // -----------------------------------------------------------------------
+    function toggleMinorMode() {
+      state.minorMode = document.getElementById('toggle-minor-mode').checked;
+      syncAffordabilityView();
+    }
+
+    function syncAffordabilityView() {
+      const cfg = PERSONA_CONFIG[state.persona];
+      const maxLoanAllowed = state.minorMode ? Math.min(25000, cfg.loan.max) : cfg.loan.max;
+      const maxTenureAllowed = state.minorMode ? 12 : 24;
+
+      if (state.loan > maxLoanAllowed) state.loan = maxLoanAllowed;
+      if (state.tenureMonths > maxTenureAllowed) state.tenureMonths = maxTenureAllowed;
+
+      const sLoan = document.getElementById('aff-loan');
+      sLoan.min = cfg.loan.min;
+      sLoan.max = maxLoanAllowed;
+      sLoan.step = cfg.loan.step;
+      sLoan.value = state.loan;
+
+      const sInflow = document.getElementById('aff-inflow');
+      sInflow.min = cfg.inflow.min;
+      sInflow.max = cfg.inflow.max;
+      sInflow.step = cfg.inflow.step;
+      sInflow.value = state.inflow;
+
+      const sSpend = document.getElementById('aff-spend');
+      sSpend.min = 0;
+      sSpend.max = state.inflow;
+      sSpend.step = cfg.spendStep;
+      sSpend.value = state.spend;
+
+      const sTenure = document.getElementById('aff-tenure');
+      sTenure.max = maxTenureAllowed;
+      sTenure.value = state.tenureMonths;
+
+      document.getElementById('aff-loan-min').textContent = formatINR(cfg.loan.min);
+      document.getElementById('aff-loan-max').textContent = formatINR(maxLoanAllowed) + (state.minorMode ? ' (Minor Cap)' : '');
+      document.getElementById('aff-tenure-max-lbl').textContent = state.minorMode ? '12 Months (Minor Cap)' : '24 Months';
+
+      const statusBadge = document.getElementById('minor-mode-status-badge');
+      const complianceBox = document.getElementById('minor-compliance-box');
+      if (state.minorMode) {
+        statusBadge.textContent = 'ACTIVE';
+        statusBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-bankEmerald-soft text-bankEmerald border border-emerald-200';
+        complianceBox.classList.remove('hidden');
+      } else {
+        statusBadge.textContent = 'STANDARD ADULT';
+        statusBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-bankSlate text-slate-600 border border-bankBorder';
+        complianceBox.classList.add('hidden');
+      }
+
+      renderAffordabilityMath();
+    }
+
+    function handleAffordabilityChange() {
+      state.loan = parseInt(document.getElementById('aff-loan').value, 10);
+      state.inflow = parseInt(document.getElementById('aff-inflow').value, 10);
+      const sSpend = document.getElementById('aff-spend');
+      sSpend.max = state.inflow;
+      if (parseInt(sSpend.value, 10) > state.inflow) sSpend.value = state.inflow;
+      state.spend = parseInt(sSpend.value, 10);
+      state.tenureMonths = parseInt(document.getElementById('aff-tenure').value, 10);
+
+      // Keep Overview sliders synced
+      document.getElementById('slider-loan').value = state.loan;
+      document.getElementById('slider-inflow').value = state.inflow;
+      document.getElementById('slider-spend').max = state.inflow;
+      document.getElementById('slider-spend').value = state.spend;
+      recalculateScoreAndUI();
+      renderAffordabilityMath();
+    }
+
+    function renderAffordabilityMath() {
+      const surplus = Math.max(0, state.inflow - state.spend);
+      const emi = Math.ceil(state.loan / state.tenureMonths);
+      const savingsPct = state.inflow > 0 ? Math.round((surplus / state.inflow) * 100) : 0;
+      const safeMonths = surplus > 0 ? Math.ceil(state.loan / surplus) : 0;
+      const emiRatio = surplus > 0 ? Math.round((emi / surplus) * 100) : 999;
+
+      document.getElementById('aff-loan-val').textContent = formatINR(state.loan);
+      document.getElementById('aff-inflow-val').textContent = formatINR(state.inflow);
+      document.getElementById('aff-spend-val').textContent = formatINR(state.spend);
+      document.getElementById('aff-tenure-val').textContent = `${state.tenureMonths} ${state.tenureMonths === 1 ? 'Month' : 'Months'}`;
+
+      document.getElementById('aff-emi-metric').textContent = formatINR(emi);
+      document.getElementById('aff-surplus-metric').textContent = formatINR(surplus);
+      document.getElementById('aff-savings-rate').textContent = `${savingsPct}% retention`;
+      document.getElementById('aff-safe-tenure').textContent = safeMonths > 0 ? `${safeMonths} Mos` : 'N/A';
+      document.getElementById('aff-schedule-count').textContent = `${state.tenureMonths} Installments`;
+
+      // Guardrail Styling
+      const gBox = document.getElementById('aff-guardrail-box');
+      const gKicker = document.getElementById('aff-guardrail-kicker');
+      const gTitle = document.getElementById('aff-guardrail-title');
+      const gDesc = document.getElementById('aff-guardrail-desc');
+      const fPill = document.getElementById('aff-foir-pill');
+
+      if (surplus <= 0 || emi > surplus) {
+        gBox.className = 'rounded-lg border p-5 bg-bankRed-soft border-red-200';
+        gKicker.className = 'text-[11px] font-mono font-bold uppercase tracking-wider text-bankRed';
+        gKicker.textContent = 'OVER-LEVERAGE GUARDRAIL: BREACHED';
+        gTitle.textContent = 'Installment Exceeds Monthly Surplus';
+        gDesc.textContent = `Proposed EMI (${formatINR(emi)}) exceeds verified monthly surplus (${formatINR(surplus)}). Extend tenure to ${safeMonths || 'more'} months or reduce principal.`;
+        fPill.className = 'px-2.5 py-1 rounded bg-white border border-red-200 font-mono text-xs font-bold text-bankRed tabular-nums whitespace-nowrap';
+        fPill.textContent = surplus > 0 ? `EMI / Surplus: ${emiRatio}%` : 'No Surplus';
+      } else if (emiRatio > 75) {
+        gBox.className = 'rounded-lg border p-5 bg-bankAmber-soft border-amber-200';
+        gKicker.className = 'text-[11px] font-mono font-bold uppercase tracking-wider text-bankAmber';
+        gKicker.textContent = 'OVER-LEVERAGE GUARDRAIL: CAUTION';
+        gTitle.textContent = 'Tight Disposable Buffer';
+        gDesc.textContent = `Installment uses ${emiRatio}% of your net surplus (${formatINR(surplus)}/mo). Consider extending tenure by 1–2 months for stress protection.`;
+        fPill.className = 'px-2.5 py-1 rounded bg-white border border-amber-200 font-mono text-xs font-bold text-bankAmber tabular-nums whitespace-nowrap';
+        fPill.textContent = `EMI / Surplus: ${emiRatio}%`;
+      } else {
+        gBox.className = 'rounded-lg border p-5 bg-bankEmerald-soft border-emerald-200';
+        gKicker.className = 'text-[11px] font-mono font-bold uppercase tracking-wider text-bankEmerald';
+        gKicker.textContent = 'OVER-LEVERAGE GUARDRAIL: PASSED';
+        gTitle.textContent = 'Sustainable Repayment Buffer';
+        gDesc.textContent = `Monthly installment of ${formatINR(emi)} uses ${emiRatio}% of verified surplus (${formatINR(surplus)}/mo), preserving a healthy reserve.`;
+        fPill.className = 'px-2.5 py-1 rounded bg-white border border-emerald-200 font-mono text-xs font-bold text-bankEmerald tabular-nums whitespace-nowrap';
+        fPill.textContent = `EMI / Surplus: ${emiRatio}%`;
+      }
+
+      // Amortization Table
+      let remaining = state.loan;
+      let rows = '';
+      for (let m = 1; m <= state.tenureMonths; m++) {
+        const pay = m === state.tenureMonths ? remaining : Math.min(emi, remaining);
+        remaining = Math.max(0, remaining - pay);
+        const ok = surplus >= pay;
+        rows += `
+          <tr class="hover:bg-bankSlate/50">
+            <td class="py-2.5 px-4 font-mono font-semibold text-bankNavy">Month ${m}</td>
+            <td class="py-2.5 px-4 font-mono font-bold text-bankNavy">${formatINR(pay)}</td>
+            <td class="py-2.5 px-4 font-mono text-slate-600">${formatINR(remaining)}</td>
+            <td class="py-2.5 px-4">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
+                ok ? 'bg-bankEmerald-soft text-bankEmerald' : 'bg-bankRed-soft text-bankRed'
+              }">${ok ? 'COVERED' : 'SHORTFALL'}</span>
+            </td>
+          </tr>`;
+      }
+      document.getElementById('aff-schedule-tbody').innerHTML = rows;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. VIEW 4: DOCUMENT VERIFICATION CENTRE
+    // -----------------------------------------------------------------------
+    function setDocFilter(filter) {
+      state.docFilter = filter;
+      renderDocumentsView();
+    }
+
+    function selectDocument(docId) {
+      state.selectedDocId = docId;
+      renderDocumentsView();
+    }
+
+    function simulateRegistryVerify(docId) {
+      const doc = DOCUMENTS_DATA.find((d) => d.id === docId);
+      if (!doc) return;
+      doc.status = 'Verified';
+      doc.updatedAt = '27 Nov 2026, Live Sync';
+      doc.registryProof = 'Live API re-verification completed. Registry signature validated with zero discrepancy.';
+      renderDocumentsView();
+      showToast(`${doc.name} verified against registry`);
+    }
+
+    function renderDocumentsView() {
+      ['all', 'Verified', 'Pending', 'Needs Attention'].forEach((f) => {
+        const btn = document.getElementById(`doc-filter-${f}`);
+        if (!btn) return;
+        btn.className = state.docFilter === f
+          ? 'px-3 py-1.5 rounded text-xs font-semibold transition-colors bg-bankNavy text-white'
+          : 'px-3 py-1.5 rounded text-xs font-semibold transition-colors text-slate-600 hover:bg-bankSlate';
+      });
+
+      const filtered = state.docFilter === 'all'
+        ? DOCUMENTS_DATA
+        : DOCUMENTS_DATA.filter((d) => d.status === state.docFilter);
+
+      if (!filtered.some((d) => d.id === state.selectedDocId) && filtered.length > 0) {
+        state.selectedDocId = filtered[0].id;
+      }
+
+      const statusBadge = (status) => {
+        if (status === 'Verified') return 'bg-bankEmerald-soft text-bankEmerald border border-emerald-200';
+        if (status === 'Pending') return 'bg-bankAmber-soft text-bankAmber border border-amber-200';
+        return 'bg-bankRed-soft text-bankRed border border-red-200';
+      };
+
+      document.getElementById('documents-list').innerHTML = filtered
+        .map((doc) => `
+          <button onclick="selectDocument('${doc.id}')" class="w-full text-left p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+            doc.id === state.selectedDocId ? 'bg-bankBlue-soft/50 border-l-4 border-l-bankBlue' : 'hover:bg-bankSlate'
+          }">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-bankNavy">${doc.name}</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-bankSlate border border-bankBorder text-slate-600">${doc.category}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Registry: ${doc.source} &middot; <span class="font-mono">${doc.updatedAt}</span></p>
+            </div>
+            <span class="px-2.5 py-1 rounded text-[11px] font-mono font-bold whitespace-nowrap self-start sm:self-center ${statusBadge(doc.status)}">
+              ${doc.status.toUpperCase()}
+            </span>
+          </button>
+        `).join('');
+
+      const activeDoc = DOCUMENTS_DATA.find((d) => d.id === state.selectedDocId) || DOCUMENTS_DATA[0];
+      const fieldsHtml = Object.entries(activeDoc.aiExtracted.fields)
+        .map(([k, v]) => `
+          <div class="flex items-center justify-between gap-3 py-1.5 border-b border-bankBorder/60 last:border-b-0 text-xs">
+            <span class="text-slate-500">${k}</span>
+            <span class="font-mono font-semibold text-bankNavy text-right tabular-nums">${v}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('document-inspector').innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-bankBorder">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Document Parity Inspector</p>
+            <h3 class="text-base font-bold text-bankNavy mt-0.5">${activeDoc.name}</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${statusBadge(activeDoc.status)}">${activeDoc.status.toUpperCase()}</span>
+        </div>
+
+        <div class="rounded-md bg-bankSlate border border-bankBorder p-4 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-bankBlue uppercase tracking-wider">1. AI-Extracted Data</span>
+            <span class="font-mono text-slate-600">Conf: ${activeDoc.aiExtracted.confidence}</span>
+          </div>
+          <p class="text-[10px] font-mono text-slate-500">Engine: ${activeDoc.aiExtracted.parser}</p>
+          <div class="pt-1">${fieldsHtml}</div>
+        </div>
+
+        <div class="rounded-md bg-white border border-bankBorder p-4 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-bankEmerald uppercase tracking-wider">2. Institutional Registry Status</span>
+            <span class="font-mono text-slate-500">${activeDoc.source}</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">${activeDoc.registryProof}</p>
+        </div>
+
+        ${activeDoc.status !== 'Verified' ? `
+          <button onclick="simulateRegistryVerify('${activeDoc.id}')" class="w-full py-2.5 px-4 rounded-md bg-bankBlue hover:bg-bankBlue-hover text-white text-xs font-semibold transition-colors">
+            Re-Verify Directly via Registry API
+          </button>
+        ` : `
+          <div class="text-center text-[11px] font-mono text-bankEmerald font-semibold py-2 bg-bankEmerald-soft rounded border border-emerald-200">
+            Registry Parity Confirmed &middot; Ready for Underwriting
+          </div>
+        `}
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. VIEW 5: B2B BANK OFFICER VERIFICATION CONSOLE
+    // -----------------------------------------------------------------------
+    function getConsoleProfile(id) {
+      if (id === 'NP-2026-51904') {
+        return {
+          id: 'NP-2026-51904',
+          name: 'Mehta Precision Works',
+          persona: 'MSME / Business',
+          score: '9.6',
+          loan: '₹5,00,000',
+          repay: '12 mos @ ₹41,667/mo',
+          auditRows: [
+            { title: 'GSTN 12-Month Return History', detail: 'GSTR-3B & GSTR-1 filed on time · Avg Turnover ₹3.8L/mo', source: 'GSTN API', hash: '0x8f2c...91b4' },
+            { title: 'Account Aggregator Business Cashflow', detail: 'UPI & Current A/C credits verified · 42% operating surplus', source: 'Sahamati AA', hash: '0x4a19...3e7d' },
+            { title: 'Income Tax Return (ITR-3)', detail: '2 consecutive assessment years verified with zero tax arrears', source: 'ITD Registry', hash: '0x9c01...7a22' },
+            { title: 'Director CKYC & NACH Bounce Check', detail: 'PAN & Aadhaar matched · 0 inward cheque returns in 18 months', source: 'CKYC / NPCI', hash: '0x2d77...f08a' },
+          ],
+          checks: [
+            'In-person Proprietor/Director ID & specimen signature verified',
+            'GST registration certificate & Udyam number cross-checked',
+            '12-month working capital repayment schedule acknowledged',
+            'Current Account IFSC & e-NACH disbursement mandate verified',
+          ],
+        };
+      }
+      if (id === 'NP-2026-64310') {
+        return {
+          id: 'NP-2026-64310',
+          name: 'Ananya Iyer',
+          persona: 'Salaried',
+          score: '9.4',
+          loan: '₹1,50,000',
+          repay: '6 mos @ ₹25,000/mo',
+          auditRows: [
+            { title: 'Verified Salary Credit Telemetry', detail: 'Net salary ₹60,000/mo credited consistently for 24 months', source: 'Sahamati AA', hash: '0x6a11...b402' },
+            { title: 'EPFO / UAN Employment Continuity', detail: '38 months continuous PF contribution with Tier-1 employer', source: 'EPFO API', hash: '0x2c88...1e93' },
+            { title: 'CKYC & DigiLocker Identity Hash', detail: 'PAN & Aadhaar XML cryptographically matched', source: 'CKYC / DigiLocker', hash: '0x9b44...7d10' },
+            { title: 'Liquid Savings & FD Reserve', detail: '₹1,20,000 unencumbered deposit reserve confirmed', source: 'Core Bank API', hash: '0x5e30...88c2' },
+          ],
+          checks: [
+            'In-person biometric/OVD KYC check completed at counter',
+            'Employer salary slip & AA credit match confirmed',
+            '6-month installment schedule & KFS signed by borrower',
+            'Salary account IFSC & auto-debit mandate verified',
+          ],
+        };
+      }
+
+      const emi = state.surplus > 0 ? Math.ceil(state.loan / state.months) : 0;
+      return {
+        id: 'NP-2026-88412',
+        name: 'Aarav Sharma',
+        persona: PERSONA_CONFIG[state.persona].label,
+        score: state.calculatedScore.toFixed(1),
+        loan: formatINR(state.loan),
+        repay: state.months > 0 ? `${state.months} mos @ ${formatINR(emi)}/mo` : 'Review Required',
+        auditRows: [
+          {
+            title: 'Account Aggregator Cashflow Math',
+            detail: `Monthly Inflow ${formatINR(state.inflow)} · Spend ${formatINR(state.spend)} · Surplus ${formatINR(state.surplus)}/mo`,
+            source: 'Sahamati AA',
+            hash: '0x7e4a...c209',
+          },
+          {
+            title: 'CKYC & DigiLocker Identity Hash',
+            detail: 'Aadhaar eKYC + Student Institutional ID cryptographically matched',
+            source: 'CKYC / DigiLocker',
+            hash: '0x3b91...88f1',
+          },
+          {
+            title: 'Fixed Deposit Buffer Verification',
+            detail: 'Active Bank FD of ₹15,000 confirmed · Zero existing encumbrances',
+            source: 'Core Bank FD API',
+            hash: '0x5c12...4a6b',
+          },
+          {
+            title: 'Parent Income & Guardian Consent',
+            detail: 'Signed guardian income proof (₹8.4L/yr) & Aadhaar eSign consent verified',
+            source: 'eSign / e-District',
+            hash: '0x1f88...9d04',
+          },
+        ],
+        checks: [
+          'In-person ID match with Aadhaar / Institutional ID completed',
+          'Guardian consent & Parent Income Certificate verified',
+          'Key Fact Statement (KFS) & repayment schedule acknowledged',
+          'Consented savings account disbursement details verified',
+        ],
+      };
+    }
+
+    function selectConsoleApplicant(id) {
+      state.consoleApplicantId = id;
+      document.getElementById('console-search-input').value = id;
+      resetConsoleApproval();
+      appendAuditLog('UNDERWRITER EMP-44821', `Opened dossier ${id} for verification`);
+      renderBankConsole();
+    }
+
+    function lookupApplicant() {
+      const val = document.getElementById('console-search-input').value.trim().toUpperCase();
+      if (['NP-2026-88412', 'NP-2026-51904', 'NP-2026-64310'].includes(val)) {
+        selectConsoleApplicant(val);
+        showToast(`Dossier ${val} retrieved`);
+      } else {
+        showToast('Try NP-2026-88412, NP-2026-51904, or NP-2026-64310');
+      }
+    }
+
+    function setFraudScenario(scenarioKey) {
+      state.fraudScenario = scenarioKey;
+      const sc = FRAUD_SCENARIOS[scenarioKey];
+      appendAuditLog('FORENSIC ENGINE', `Simulation switched to [${sc.title}]`);
+      renderBankConsole();
+    }
+
+    function appendAuditLog(actor, action) {
+      const now = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      state.auditLog.unshift({ ts: `${now} IST`, actor, action });
+      if (state.auditLog.length > 15) state.auditLog.pop();
+    }
+
+    function renderBankConsole() {
+      const profile = getConsoleProfile(state.consoleApplicantId);
+      const sc = FRAUD_SCENARIOS[state.fraudScenario];
+
+      // Queue Cards
+      const queueIds = ['NP-2026-88412', 'NP-2026-51904', 'NP-2026-64310'];
+      document.getElementById('console-queue-grid').innerHTML = queueIds
+        .map((qid) => {
+          const qp = getConsoleProfile(qid);
+          const active = qid === state.consoleApplicantId;
+          return `
+            <button onclick="selectConsoleApplicant('${qid}')" class="p-4 text-left transition-colors flex items-center justify-between gap-3 ${
+              active ? 'bg-bankBlue-soft/60 border-b-2 md:border-b-0 md:border-t-2 border-bankBlue' : 'hover:bg-bankSlate'
+            }">
+              <div>
+                <p class="text-[11px] font-mono text-slate-500">${qp.id}</p>
+                <p class="text-sm font-bold text-bankNavy mt-0.5">${qp.name}</p>
+                <p class="text-xs text-slate-600">${qp.persona} &middot; <span class="font-mono font-semibold">${qp.loan}</span></p>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-base font-bold text-bankEmerald tabular-nums">${qp.score}</span>
+                <span class="block text-[10px] font-mono text-slate-400">/ 10</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+      document.getElementById('con-name').textContent = profile.name;
+      document.getElementById('con-id-sub').textContent = profile.id;
+      document.getElementById('con-persona').textContent = profile.persona;
+      document.getElementById('con-score').textContent = profile.score;
+      document.getElementById('con-loan').textContent = profile.loan;
+      document.getElementById('con-repay').textContent = profile.repay;
+
+      const riskBadge = document.getElementById('con-risk-badge');
+      riskBadge.textContent = sc.riskLabel;
+      riskBadge.className = `px-2 py-0.5 rounded font-mono text-[10px] font-bold ${sc.riskClass}`;
+
+      // Fraud Panel
+      const fPill = document.getElementById('fraud-status-pill');
+      fPill.textContent = sc.pill;
+      fPill.className = `px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase shrink-0 ${sc.pillClass}`;
+
+      ['clean', 'circular', 'pdf_tamper', 'velocity'].forEach((k) => {
+        const btn = document.getElementById(`fraud-btn-${k}`);
+        if (!btn) return;
+        btn.className = k === state.fraudScenario
+          ? 'px-2.5 py-2 rounded text-xs font-semibold border text-left transition-colors bg-bankNavy text-white border-bankNavy'
+          : 'px-2.5 py-2 rounded text-xs font-semibold border text-left transition-colors bg-bankSlate text-bankNavy border-bankBorder hover:bg-slate-200/70';
+      });
+
+      document.getElementById('fraud-diagnostics-box').className = `rounded-md border p-3.5 space-y-2 text-xs ${sc.boxClass}`;
+      document.getElementById('fraud-diagnostics-box').innerHTML = `
+        <p class="font-bold text-bankNavy">${sc.title}</p>
+        <ul class="space-y-1 text-[11px] leading-snug">
+          ${sc.findings.map((f) => `<li class="flex items-start gap-1.5"><span class="font-mono mt-0.5">&bull;</span><span>${f}</span></li>`).join('')}
+        </ul>
+      `;
+
+      // Audit Signals
+      document.getElementById('console-audit-rows').innerHTML = profile.auditRows
+        .map((row) => `
+          <div class="p-4 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-bold text-bankNavy">${row.title}</h4>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-bankEmerald-soft text-bankEmerald border border-emerald-200 font-bold">ATTESTED</span>
+            </div>
+            <p class="text-[11px] text-slate-600">${row.detail}</p>
+            <p class="text-[10px] font-mono text-slate-400">${row.source} &middot; HASH: ${row.hash}</p>
+          </div>
+        `).join('');
+
+      // Compliance Trail
+      document.getElementById('console-compliance-trail').innerHTML = state.auditLog
+        .map((entry) => `
+          <div class="px-4 py-2.5 text-[11px] space-y-0.5">
+            <div class="flex items-center justify-between font-mono text-[10px] text-slate-500">
+              <span class="font-bold text-bankNavy">${entry.actor}</span>
+              <span>${entry.ts}</span>
+            </div>
+            <p class="text-slate-700">${entry.action}</p>
+          </div>
+        `).join('');
+
+      // Checklist
+      document.getElementById('officer-checklist').innerHTML = profile.checks
+        .map((text) => `
+          <label class="flex items-start gap-2.5 p-3 rounded-md border border-bankBorder bg-bankSlate/60 hover:bg-bankSlate cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateChecklistProgress()" class="officer-check-item mt-0.5 w-4 h-4 rounded text-bankBlue focus:ring-bankBlue border-slate-300 cursor-pointer shrink-0" />
+            <span class="text-xs font-medium text-bankNavy leading-snug">${text}</span>
+          </label>
+        `).join('');
+
+      updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+      const boxes = Array.from(document.querySelectorAll('.officer-check-item'));
+      const checkedCount = boxes.filter((b) => b.checked).length;
+      const total = boxes.length || 4;
+      const pct = Math.round((checkedCount / total) * 100);
+      const sc = FRAUD_SCENARIOS[state.fraudScenario];
+
+      document.getElementById('checklist-progress-txt').textContent = `${checkedCount} / ${total} Completed`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+
+      const blockNotice = document.getElementById('fraud-block-notice');
+      blockNotice.classList.toggle('hidden', !sc.blockSanction);
+
+      const approveBtn = document.getElementById('btn-approve-loan');
+      if (checkedCount === total && !sc.blockSanction) {
+        approveBtn.disabled = false;
+        approveBtn.className = 'w-full py-3 px-4 rounded-md font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 bg-bankEmerald hover:bg-teal-800 text-white cursor-pointer';
+      } else {
+        approveBtn.disabled = true;
+        approveBtn.className = 'w-full py-3 px-4 rounded-md font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 bg-slate-200 text-slate-500 cursor-not-allowed';
+      }
+    }
+
+    function approveAndDisburse() {
+      const profile = getConsoleProfile(state.consoleApplicantId);
+      const refNum = 'DISB-NP-2026-' + Math.floor(100000 + Math.random() * 900000);
+      const banner = document.getElementById('console-approval-banner');
+      document.getElementById('approval-details-text').innerHTML =
+        `Sanction Reference <span class="font-mono font-bold text-bankEmerald">${refNum}</span> &middot; ${profile.loan} sanctioned for <strong>${profile.name}</strong> (${profile.id}).`;
+      banner.classList.remove('hidden');
+      appendAuditLog('UNDERWRITER EMP-44821', `Sanctioned ${profile.loan} for ${profile.id} (Ref: ${refNum})`);
+      renderBankConsole();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Sanction logged: ${refNum}`);
+    }
+
+    function flagForForensicHold() {
+      const profile = getConsoleProfile(state.consoleApplicantId);
+      appendAuditLog('UNDERWRITER EMP-44821', `Placed manual review hold on ${profile.id}`);
+      renderBankConsole();
+      showToast(`Manual review hold logged for ${profile.id}`);
+    }
+
+    function resetConsoleApproval() {
+      document.getElementById('console-approval-banner').classList.add('hidden');
+      document.querySelectorAll('.officer-check-item').forEach((b) => (b.checked = false));
+      updateChecklistProgress();
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. MODALS, CLOCK, CLIPBOARD & TOAST
+    // -----------------------------------------------------------------------
+    function toggleQrModal(show) {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.toggle('hidden', !show);
+      modal.classList.toggle('flex', show);
+    }
+
+    function openInBankConsole() {
+      const refId = PERSONA_CONFIG[state.persona].refId;
+      state.consoleApplicantId = refId;
+      document.getElementById('console-search-input').value = refId;
+      switchView('console');
+    }
+
+    const INFO_MODAL_CONTENT = {
+      branch: {
+        title: 'Partner Branch & Service Desk Locator',
+        body: '<p>NeevPravah Trust Passes are accepted across 4,200+ designated partner bank branches nationwide including Mumbai (BKC), New Delhi (Connaught Place), Bengaluru (MG Road), Pune, and Chandigarh.</p><p class="font-mono text-xs bg-bankSlate p-3 rounded border border-bankBorder">Toll-Free Desk: 1800-120-4890 (Mon–Sat, 09:00–19:00 IST)</p>',
+      },
+      grievance: {
+        title: 'Grievance Redressal Officer (GRO)',
+        body: '<p><strong>Principal Nodal Officer:</strong> Mr. Vikramaditya Rao<br/><strong>Email:</strong> grievance@neevpravah.in<br/><strong>Response SLA:</strong> Acknowledgement within 24 hours; final resolution within 15 business days.</p><p>Unresolved complaints after 30 days may be escalated to the RBI Integrated Ombudsman Scheme (CMS Portal).</p>',
+      },
+      aa_specs: {
+        title: 'Account Aggregator Technical Integration (ReBIT v2.0)',
+        body: '<p>Partner banks fetch NeevPravah dossiers using JWS-signed consent artifacts compliant with Sahamati Account Aggregator specifications. Every Trust Pass includes immutable FIP telemetry hashes and real-time forensic scoring.</p>',
+      },
+      dpdp: {
+        title: 'Privacy Policy (DPDP Act 2023 Compliance)',
+        body: '<p>All personal financial data is processed strictly on explicit, purpose-bound, and revocable consent under the Digital Personal Data Protection Act, 2023. NeevPravah stores cryptographic verification digests without retaining raw banking credentials.</p>',
+      },
+      fpc: {
+        title: 'Fair Practices Code',
+        body: '<p>NeevPravah upholds non-discriminatory, transparent underwriting telemetry. Borrowers receive full visibility into all 8 scoring factors, weightings, and over-leverage guardrails prior to submitting any application to a partner bank.</p>',
+      },
+      sachet: {
+        title: 'RBI Sachet Portal Notice',
+        body: '<p>To verify registered financial entities or report unauthorized lending/deposit-taking apps, citizens may consult the official Reserve Bank of India Sachet Portal (sachet.rbi.org.in).</p>',
+      },
+      consent: {
+        title: 'Account Aggregator Consent Revocation',
+        body: '<p>You may pause or revoke active Account Aggregator data-fetch consents at any time via your AA handle or by entering your NP-ID. Revoking consent halts all future telemetry pulls immediately.</p>',
+      },
+    };
+
+    function openInfoModal(key) {
+      const content = INFO_MODAL_CONTENT[key];
+      if (!content) return;
+      document.getElementById('info-modal-title').textContent = content.title;
+      document.getElementById('info-modal-body').innerHTML = content.body;
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateLiveISTClock() {
+      const istTime = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      const clockEl = document.getElementById('live-ist-clock');
+      const qrTimeEl = document.getElementById('qr-modal-time');
+      if (clockEl) clockEl.textContent = `VERIFIED LIVE · ${istTime} IST`;
+      if (qrTimeEl) qrTimeEl.textContent = `${istTime} IST`;
+    }
+
+    function copyRefId() {
+      const refId = PERSONA_CONFIG[state.persona].refId;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(refId).then(
+          () => showToast(`Reference ID ${refId} copied`),
+          () => showToast(`Reference ID: ${refId}`)
+        );
+      } else {
+        showToast(`Reference ID: ${refId}`);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2800);
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. INITIALIZATION
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      setPersona('student');
+      switchView('overview');
+      updateLiveISTClock();
+      setInterval(updateLiveISTClock, 1000);
+    });
+  </script>
+</body>
+</html>
