@@ -18,7 +18,7 @@
     <description>Java Spring Boot Authentication Backend with Firebase Auth and Supabase</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>17</java.version>
         <firebase-admin.version>9.4.1</firebase-admin.version>
         <dotenv-java.version>3.0.2</dotenv-java.version>
     </properties>
